@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Our Services | Rajdhani Flat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body">
+    <!-- TopNavBar -->
+    <nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+            <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">house</span>
+                    Rajdhani Flat
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors"
+                    href="search_results.html">Browse Flats</a>
+                <a class="font-medium text-primary border-b-2 border-primary transition-colors"
+                    href="services.html">Services</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors"
+                    href="cities.html">Cities</a>
+            </div>
+            <div id="nav-actions" class="flex items-center gap-4">
+                <a id="nav-signin" class="text-primary font-bold hover:text-secondary transition-colors"
+                    href="signin.html">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="py-20 px-6 bg-primary/5">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl font-display font-bold text-primary mb-6">Beyond Just Real Estate</h1>
+                <p class="text-xl text-on-surface-variant leading-relaxed">
+                    We provide end-to-end support for your property journey, from legal verification to moving in.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-20 px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Legal Assistance -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-primary/10 hover:shadow-xl transition-all group">
+                    <div
+                        class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">gavel</span>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">Legal Assistance</h3>
+                    <p class="text-on-surface-variant leading-relaxed mb-6">
+                        Complete help with document verification, property registration, and RERA compliance.
+                    </p>
+                    <button class="text-secondary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Learn More <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Home Loan -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-primary/10 hover:shadow-xl transition-all group">
+                    <div
+                        class="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">account_balance</span>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">Home Loan Support</h3>
+                    <p class="text-on-surface-variant leading-relaxed mb-6">
+                        Competitive interest rates from top banks. We handle the paperwork so you don't have to.
+                    </p>
+                    <button class="text-secondary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Learn More <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Property Management -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-primary/10 hover:shadow-xl transition-all group">
+                    <div
+                        class="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">engineering</span>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">Interior Design</h3>
+                    <p class="text-on-surface-variant leading-relaxed mb-6">
+                        Customized interior solutions to turn your flat into a dream home.
+                    </p>
+                    <button class="text-secondary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Learn More <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 px-6 bg-secondary text-on-secondary text-center">
+            <h2 class="text-4xl font-display font-bold mb-8">Need Expert Advice?</h2>
+            <p class="text-xl mb-12 opacity-90 max-w-2xl mx-auto">
+                Schedule a free consultation with our experts today.
+            </p>
+            <button
+                class="bg-white text-secondary px-10 py-4 rounded-xl font-bold text-lg hover:shadow-2xl active:scale-95 transition-all">
+                Book Free Consultation
+            </button>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            
+            <!-- Brand Block -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <!-- Socials/Copyright -->
+            <div class="flex flex-col items-center md:items-end gap-4">
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </a>
+                </div>
+                <p class="text-white/40 text-xs font-medium">
+                    © 2026 Rajdhani Flat. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Simple Auth Nav Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const buyerSession = JSON.parse(localStorage.getItem('buyerSession'));
+            if (user || buyerSession) {
+                const navActions = document.getElementById('nav-actions');
+                const displayName = user ? user.name : 'Guest';
+                navActions.innerHTML = `<span class="font-medium text-primary">Hi, ${displayName}</span>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

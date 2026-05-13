@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Internal Verification | Rajdhani Flat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        :root { -webkit-text-size-adjust: 100%; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 100;
+        }
+        .profile-dropdown.active { display: flex; animation: slideDown 0.2s ease-out; }
+        .dropdown-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+        }
+        .dropdown-item:hover { background: #f8fafc; color: #041627; }
+        .dropdown-item .material-symbols-outlined { font-size: 20px; color: #94a3b8; }
+        .dropdown-item:hover .material-symbols-outlined { color: #006a65; }
+        .dropdown-divider { height: 1px; background: #f1f5f9; margin: 4px 0; }
+        .logout-item { color: #ef4444 !important; }
+        .logout-item:hover { background: #fef2f2 !important; }
+        .logout-item .material-symbols-outlined { color: #ef4444 !important; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface font-['Inter'] min-h-screen flex flex-col">
+    <!-- Header -->
+    <nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+            <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">house</span>
+                    Rajdhani Admin
+                </a>
+            </div>
+            <div id="auth-actions" class="flex items-center gap-4">
+                <!-- Profile dropdown injected here -->
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-md py-lg flex-grow">
+        <div class="flex flex-col gap-lg">
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+                    <div class="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">pending_actions</span>
+                    </div>
+                    <div>
+                        <p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">Pending Tasks</p>
+                        <h2 id="pending-count" class="text-2xl font-bold text-primary">0</h2>
+                    </div>
+                </div>
+                <div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+                    <div class="w-12 h-12 bg-secondary/5 rounded-full flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined">verified_user</span>
+                    </div>
+                    <div>
+                        <p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">Verification Tools</p>
+                        <div class="flex gap-md mt-xs">
+                            <a href="https://jharbhoomi.jharkhand.gov.in/" target="_blank" class="text-secondary text-xs font-bold hover:underline">Jharbhoomi</a>
+                            <a href="https://rera.jharkhand.gov.in/" target="_blank" class="text-secondary text-xs font-bold hover:underline">RERA</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex flex-col gap-md">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-primary">Properties Waiting Room</h3>
+                    <span class="text-xs text-on-surface-variant bg-surface-container px-sm py-xs rounded-full">Manual Review Required</span>
+                </div>
+                
+                <div id="pending-container" class="grid grid-cols-1 gap-md">
+                    <!-- Skeleton Loader -->
+                    <div class="animate-pulse flex flex-col gap-md">
+                        <div class="h-48 bg-surface-container rounded-xl"></div>
+                        <div class="h-48 bg-surface-container rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buyer Inquiries Section -->
+            <div class="flex flex-col gap-md">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-primary">Buyer Inquiries</h3>
+                    <span id="inquiry-count" class="text-xs text-on-surface-variant bg-surface-container px-sm py-xs rounded-full">0 Inquiries</span>
+                </div>
+                
+                <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="py-md px-md border-b border-outline-variant">Property</th>
+                                    <th class="py-md px-md border-b border-outline-variant">Buyer</th>
+                                    <th class="py-md px-md border-b border-outline-variant">Seller</th>
+                                    <th class="py-md px-md border-b border-outline-variant">Message</th>
+                                    <th class="py-md px-md border-b border-outline-variant text-right">Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiries-container" class="text-sm text-on-surface">
+                                <tr>
+                                    <td colspan="5" class="py-xl px-md text-center text-on-surface-variant">
+                                        <div class="flex flex-col items-center gap-sm">
+                                            <span class="material-symbols-outlined text-[48px] opacity-20">mail</span>
+                                            <p>Loading inquiries...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Document Viewer Modal -->
+    <div id="docModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[100] hidden items-center justify-center p-md">
+        <div class="bg-surface-container rounded-3xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden relative shadow-2xl border border-white/10">
+            <div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-high">
+                <h3 id="docModalTitle" class="text-xl font-bold text-primary">Document Viewer</h3>
+                <button onclick="closeDocModal()" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-error hover:text-white transition-all">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="docModalContent" class="flex-grow bg-slate-900 overflow-auto flex items-center justify-center">
+                <!-- Document will be injected here -->
+            </div>
+            <div class="p-sm bg-surface-container-high text-center">
+                <p class="text-[10px] text-on-surface-variant font-medium tracking-widest uppercase">Rajdhani Flat • Admin Verification System</p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:') 
+            && window.location.port !== '3000'
+            ? 'http://localhost:3000' 
+            : '';
+        let currentUser = null;
+
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+            if (!token || !userStr) {
+                window.location.href = 'signin.html?redirect=settings-v2-internal.html';
+                return;
+            }
+            try {
+                currentUser = JSON.parse(userStr);
+            } catch(e) {
+                window.location.href = 'signin.html';
+                return;
+            }
+            
+            if (currentUser.role !== 'admin') {
+                window.location.href = 'index.html';
+                return;
+            }
+            updateNav();
+            loadPendingFlats();
+            loadAdminInquiries();
+        }
+
+        const updateNav = () => {
+            const authActions = document.getElementById('auth-actions');
+            if (!authActions) return;
+
+            const displayName = currentUser.name || 'Admin';
+            const initials = displayName.charAt(0).toUpperCase();
+
+            authActions.innerHTML = `
+                <div class="relative" id="auth-container">
+                    <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" id="profileToggle">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold border-2 border-secondary shadow-sm overflow-hidden">
+                            ${currentUser.photo ? `<img src="${currentUser.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                        </div>
+                        <span class="font-medium text-slate-700 hidden md:block">${displayName}</span>
+                        <span class="material-symbols-outlined text-slate-400">expand_more</span>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="p-4 border-b border-slate-100">
+                            <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                            <p class="text-xs text-slate-500 truncate text-left">${currentUser.email}</p>
+                        </div>
+                        
+                        <a href="profile.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">person</span> View Profile
+                        </a>
+                        <a href="settings-v2-internal.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">admin_panel_settings</span> Admin Panel
+                        </a>
+                        <a href="admin_sellers.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">group</span> Registered Sellers
+                        </a>
+                        <a href="seller_dashboard.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                        </a>
+                        <a href="saved_flats.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">favorite</span> Saved Flats
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="settings.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">settings</span> Settings
+                        </a>
+                        <a href="help.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">help</span> Help & Support
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button onclick="openLogoutModal()" class="dropdown-item logout-item w-full text-left">
+                            <span class="material-symbols-outlined">logout</span> Logout
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const toggle = document.getElementById('profileToggle');
+            const dropdown = document.getElementById('profileDropdown');
+            if (toggle && dropdown) {
+                toggle.onclick = (e) => {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('active');
+                };
+                document.addEventListener('click', () => dropdown.classList.remove('active'));
+            }
+        };
+
+        window.openLogoutModal = () => {
+            const modal = document.getElementById('logoutModal');
+            if (modal) modal.style.display = 'flex';
+            else {
+                if(confirm('Are you sure you want to logout?')) confirmLogout();
+            }
+        };
+        window.closeLogoutModal = () => document.getElementById('logoutModal').style.display = 'none';
+        window.confirmLogout = () => {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            localStorage.removeItem('buyerSession');
+            window.location.href = 'index.html';
+        };
+        
+        let pendingFlatsData = [];
+
+        async function loadPendingFlats() {
+            const container = document.getElementById('pending-container');
+            const countDisplay = document.getElementById('pending-count');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/pending-flats`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                
+                if (!response.ok) throw new Error('Unauthorized or API Error');
+                
+                pendingFlatsData = await response.json();
+                console.log('Admin: Loaded pending flats:', pendingFlatsData);
+                countDisplay.textContent = pendingFlatsData.length;
+                
+                if (pendingFlatsData.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white p-lg rounded-xl border border-outline-variant text-center py-xl">
+                            <span class="material-symbols-outlined text-[48px] text-on-surface-variant opacity-30 mb-md">check_circle</span>
+                            <p class="text-on-surface-variant font-medium">All properties have been verified!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = pendingFlatsData.map((flat, index) => `
+                    <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm flex flex-col md:flex-row group hover:shadow-md transition-all">
+                        <div class="w-full md:w-80 h-auto min-h-[240px] bg-surface-container relative overflow-hidden flex-shrink-0">
+                            <img src="${flat.photos && flat.photos[0] ? flat.photos[0] : 'https://via.placeholder.com/400x300?text=No+Image'}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            ${flat.photos && flat.photos.length > 1 ? `
+                                <div class="absolute bottom-sm right-sm bg-black/60 backdrop-blur-sm text-white px-sm py-[2px] rounded text-[10px] font-bold border border-white/20">
+                                    +${flat.photos.length - 1} Photos
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="flex-grow p-md flex flex-col">
+                            <div class="flex justify-between items-start mb-sm">
+                                <div>
+                                    <h4 class="text-lg font-bold text-primary group-hover:text-secondary transition-colors">${flat.title}</h4>
+                                    <p class="text-on-surface-variant text-sm flex items-center gap-xs mt-1">
+                                        <span class="material-symbols-outlined text-[18px]">location_on</span> ${flat.location}
+                                    </p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xl font-bold text-secondary">₹${Number(flat.price).toLocaleString('en-IN')}</p>
+                                    <p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">${flat.area || '0'} SQFT</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Detailed Specs -->
+                            <div class="grid grid-cols-4 gap-xs mb-sm">
+                                <div class="bg-surface-container-low p-2 rounded-lg text-center">
+                                    <p class="text-[8px] font-bold text-on-surface-variant uppercase tracking-tighter">Bedrooms</p>
+                                    <p class="text-sm font-bold text-primary">${flat.bedrooms}</p>
+                                </div>
+                                <div class="bg-surface-container-low p-2 rounded-lg text-center">
+                                    <p class="text-[8px] font-bold text-on-surface-variant uppercase tracking-tighter">Bathrooms</p>
+                                    <p class="text-sm font-bold text-primary">${flat.bathrooms || 1}</p>
+                                </div>
+                                <div class="bg-surface-container-low p-2 rounded-lg text-center">
+                                    <p class="text-[8px] font-bold text-on-surface-variant uppercase tracking-tighter">Kitchen</p>
+                                    <p class="text-sm font-bold text-primary">${flat.kitchen || 1}</p>
+                                </div>
+                                <div class="bg-surface-container-low p-2 rounded-lg text-center">
+                                    <p class="text-[8px] font-bold text-on-surface-variant uppercase tracking-tighter">Hall</p>
+                                    <p class="text-sm font-bold text-primary">${flat.hall || 1}</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface-container-low p-sm rounded-lg mb-sm">
+                                <p class="text-on-surface-variant text-xs line-clamp-2">${flat.description || 'No description provided.'}</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md my-sm">
+                                <!-- Document Vault -->
+                                <div class="p-sm bg-secondary/5 border border-secondary/10 rounded-lg">
+                                    <p class="text-[10px] font-bold text-secondary uppercase mb-xs tracking-widest flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]">description</span> REQUIRED DOCUMENTS
+                                    </p>
+                                    <div class="flex flex-col gap-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] text-on-surface-variant">Approved Plan:</span>
+                                            ${flat.approvedPlan ? `
+                                                <button onclick="openDocModal(${index}, 'approvedPlan', 'Approved Plan')" class="text-[10px] bg-secondary text-white px-2 py-1 rounded font-bold hover:bg-primary transition-all">VIEW PLAN</button>
+                                            ` : '<span class="text-[10px] text-error font-bold italic">MISSING</span>'}
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] text-on-surface-variant">RERA Certificate:</span>
+                                            ${flat.reraCertificate ? `
+                                                <button onclick="openDocModal(${index}, 'reraCertificate', 'RERA Certificate')" class="text-[10px] bg-secondary text-white px-2 py-1 rounded font-bold hover:bg-primary transition-all">VIEW CERT</button>
+                                            ` : '<span class="text-[10px] text-on-surface-variant italic">N/A</span>'}
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] text-on-surface-variant">Digital Brochure:</span>
+                                            ${flat.brochure ? `
+                                                <button onclick="openDocModal(${index}, 'brochure', 'Brochure')" class="text-[10px] bg-secondary text-white px-2 py-1 rounded font-bold hover:bg-primary transition-all">VIEW PDF</button>
+                                            ` : '<span class="text-[10px] text-on-surface-variant italic">N/A</span>'}
+                                        </div>
+                                        ${flat.reraNumber ? `<p class="text-[10px] mt-1 p-1 bg-white rounded border border-secondary/20 text-center font-bold text-primary">RERA NO: ${flat.reraNumber}</p>` : ''}
+                                    </div>
+                                </div>
+
+                                <!-- Seller Info -->
+                                <div class="p-sm bg-primary/5 border border-primary/10 rounded-lg">
+                                    <p class="text-[10px] font-bold text-primary uppercase mb-xs tracking-widest flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]">account_circle</span> SELLER INFORMATION
+                                    </p>
+                                    <div class="space-y-1">
+                                        <p class="text-sm font-bold text-primary">${flat.seller_name || 'Unknown Seller'}</p>
+                                        <p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[14px]">mail</span> ${flat.seller_email || 'N/A'}
+                                        </p>
+                                        <p class="text-[11px] text-secondary font-bold flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[14px]">call</span> ${flat.seller_phone || 'N/A'}
+                                        </p>
+                                    </div>
+                                    <div class="mt-2 flex gap-2">
+                                        <a href="tel:${flat.seller_phone}" class="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded font-bold hover:bg-primary hover:text-white transition-all">CALL NOW</a>
+                                        <a href="mailto:${flat.seller_email}" class="text-[10px] border border-primary/20 text-primary px-2 py-1 rounded font-bold hover:bg-primary/5 transition-all">EMAIL</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto flex flex-wrap gap-sm pt-md border-t border-outline-variant">
+                                <button onclick="updateStatus('${flat._id || flat.id}', 'Verified')" class="bg-secondary text-white px-md py-sm rounded-lg text-xs font-bold hover:bg-primary transition-all flex items-center gap-xs shadow-md">
+                                    <span class="material-symbols-outlined text-[18px]">verified</span> VERIFY & PUBLISH
+                                </button>
+                                <button onclick="updateStatus('${flat._id || flat.id}', 'Rejected')" class="border border-error text-error px-md py-sm rounded-lg text-xs font-bold hover:bg-error/5 transition-all flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[18px]">block</span> REJECT LISTING
+                                </button>
+                                <div class="flex-grow"></div>
+                                <div class="flex items-center gap-md">
+                                    <a href="https://jharbhoomi.jharkhand.gov.in/" target="_blank" class="text-on-surface-variant hover:text-secondary text-[10px] font-bold flex items-center gap-xs uppercase tracking-tighter">
+                                        <span class="material-symbols-outlined text-[16px]">search</span> CHECK JHARBHOOMI
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = `<p class="text-error">Error loading pending properties: ${error.message}</p>`;
+            }
+        }
+
+        async function loadAdminInquiries() {
+            const container = document.getElementById('inquiries-container');
+            const countDisplay = document.getElementById('inquiry-count');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/inquiries`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load inquiries');
+                
+                const inquiries = await response.json();
+                countDisplay.textContent = `${inquiries.length} Inquiries`;
+                
+                if (inquiries.length === 0) {
+                    container.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="py-xl px-md text-center text-on-surface-variant">
+                                <div class="flex flex-col items-center gap-sm">
+                                    <span class="material-symbols-outlined text-[48px] opacity-20">mail</span>
+                                    <p>No inquiries found in the system.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = inquiries.map(inq => {
+                    const date = new Date(inq.timestamp);
+                    const dateStr = date.toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    return `
+                        <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                            <td class="py-md px-md font-bold text-primary">${inq.propertyName}</td>
+                            <td class="py-md px-md">
+                                <p class="font-bold">${inq.buyerName}</p>
+                                <p class="text-xs text-secondary">${inq.buyerPhone}</p>
+                            </td>
+                            <td class="py-md px-md">
+                                <p class="text-xs font-medium text-on-surface-variant">${inq.sellerName}</p>
+                            </td>
+                            <td class="py-md px-md">
+                                <p class="max-w-[300px] truncate" title="${inq.message}">${inq.message}</p>
+                            </td>
+                            <td class="py-md px-md text-right whitespace-nowrap text-xs font-medium text-on-surface-variant">
+                                ${dateStr}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading admin inquiries:', error);
+                container.innerHTML = '<tr><td colspan="5" class="py-md px-md text-center text-error">Failed to load inquiries.</td></tr>';
+            }
+        }
+
+        async function updateStatus(flatId, status) {
+            if (!confirm(`Are you sure you want to ${status === 'Verified' ? 'VERIFY' : 'REJECT'} this property?`)) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/flat/${flatId}/status`, {
+                    method: 'PATCH',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (response.ok) {
+                    loadPendingFlats();
+                } else {
+                    const data = await response.json();
+                    alert(`Error: ${data.error}`);
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        window.openDocModal = (flatIndex, docType, title) => {
+            console.log(`Opening ${docType} for flat at index ${flatIndex}`);
+            const flat = pendingFlatsData[flatIndex];
+            if (!flat) {
+                console.error("Flat not found at index", flatIndex);
+                return;
+            }
+            const data = flat[docType];
+            
+            if (!data) {
+                alert("This document was not uploaded or is missing.");
+                return;
+            }
+
+            console.log(`Data length: ${data.length} characters`);
+
+            document.getElementById('docModalTitle').textContent = title;
+            const content = document.getElementById('docModalContent');
+            content.innerHTML = '<div class="text-white">Loading document...</div>';
+
+            // Show the modal first to ensure container has dimensions
+            document.getElementById('docModal').style.display = 'flex';
+            document.getElementById('docModal').classList.remove('hidden');
+
+            setTimeout(async () => {
+                content.innerHTML = '';
+                if (data.startsWith('data:application/pdf')) {
+                    try {
+                        // Use fetch to efficiently convert data URL to Blob
+                        const res = await fetch(data);
+                        const blob = await res.blob();
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        const iframe = document.createElement('iframe');
+                        iframe.src = blobUrl;
+                        iframe.className = "w-full h-full border-none bg-white";
+                        content.appendChild(iframe);
+
+                        // Add a fallback download link
+                        const link = document.createElement('a');
+                        link.href = blobUrl;
+                        link.target = "_blank";
+                        link.className = "absolute bottom-4 right-4 bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg z-[110]";
+                        link.textContent = "Open in New Tab";
+                        content.appendChild(link);
+                    } catch (e) {
+                        console.error("PDF Processing Error:", e);
+                        content.innerHTML = `<div class="text-white text-center p-4">
+                            <p class="mb-4 text-error">Error loading PDF viewer.</p>
+                            <a href="${data}" target="_blank" class="bg-primary text-white px-4 py-2 rounded-lg">Try Opening in New Tab</a>
+                        </div>`;
+                    }
+                } else {
+                    const img = document.createElement('img');
+                    img.src = data;
+                    img.className = "max-w-full max-h-full object-contain shadow-2xl bg-white";
+                    img.onerror = () => {
+                        content.innerHTML = '<div class="text-white">Error loading image. The file may be corrupted.</div>';
+                    };
+                    content.appendChild(img);
+                }
+            }, 100);
+        };
+
+        window.closeDocModal = () => {
+            document.getElementById('docModal').style.display = 'none';
+            document.getElementById('docModalContent').innerHTML = '';
+        };
+
+        window.viewDoc = (data, title) => {
+            // Deprecated, using openDocModal for better safety with large strings
+        }
+
+        checkAuth();
+    </script>
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">mail</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-12 mt-12 border-t border-white/5 text-center text-white/40 text-xs">
+            © 2024 Rajdhani Flat. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

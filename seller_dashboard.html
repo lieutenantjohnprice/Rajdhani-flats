@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Seller Dashboard - Rajdhani Flat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        input,
+        button,
+        select,
+        textarea {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 240px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #44474c;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(0, 0, 0, 0.03);
+            color: #006a65;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.05);
+            margin: 4px 0;
+        }
+
+        .logout-item {
+            color: #ba1a1a;
+        }
+
+        .logout-item:hover {
+            background: #fff0f0;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+            <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">house</span>
+                    Rajdhani Flat
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors"
+                    href="search_results.html">Browse Flats</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors"
+                    href="services.html">Services</a>
+                <a class="font-medium text-primary border-b-2 border-primary transition-colors"
+                    href="seller_dashboard.html">Dashboard</a>
+            </div>
+            <div id="auth-actions" class="flex items-center gap-4">
+                <a id="nav-signin" class="text-primary font-bold hover:text-secondary transition-colors"
+                    href="signin.html">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // Visibility Logic for Buyers
+        function updateNav() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const userType = localStorage.getItem('userType');
+            const buyerSession = JSON.parse(localStorage.getItem('buyerSession') || 'null');
+            const navActions = document.getElementById('auth-container');
+
+            if (userType === 'buyer' || (user && user.role === 'buyer') || buyerSession) {
+                const navLinks = document.querySelector('.hidden.md\\:flex.space-x-md');
+                if (navLinks) {
+                    navLinks.querySelectorAll('a').forEach(link => {
+                        const text = link.textContent.trim().toLowerCase();
+                        if (text === 'sell' || text === 'dashboard') link.classList.add('hidden');
+                    });
+                }
+            }
+
+            if (user || buyerSession) {
+                const isBuyer = !user && buyerSession;
+                const displayName = user ? user.name : 'Guest Buyer';
+                const initials = displayName.charAt(0).toUpperCase();
+
+                if (navActions) {
+                    navActions.innerHTML = `
+                        <div class="relative">
+                        <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10" id="profileToggle">
+                            <div class="w-8 h-8 rounded-full ${isBuyer ? 'bg-secondary/10 text-secondary' : 'bg-primary text-white'} flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden">
+                                ${user && user.photo ? `<img src="${user.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                            </div>
+                            <span class="font-bold text-primary text-sm hidden sm:inline">${displayName}</span>
+                            <span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+                        </div>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="p-4 border-b border-slate-100">
+                                    <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                                    ${user ? `<p class="text-xs text-slate-500 truncate text-left">${user.email}</p>` : `<p class="text-xs text-secondary font-medium text-left">Session: <span id="sessionTimer">48:00:00</span></p>`}
+                                </div>
+                                
+                                ${!isBuyer ? `
+                                    <a href="profile.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">person</span> View Profile
+                                    </a>
+                                    ${user && user.role === 'admin' ? `
+                                        <a href="settings-v2-internal.html" class="dropdown-item">
+                                            <span class="material-symbols-outlined">admin_panel_settings</span> Admin Panel
+                                        </a>
+                                        <a href="admin_sellers.html" class="dropdown-item">
+                                            <span class="material-symbols-outlined">group</span> Registered Sellers
+                                        </a>
+                                    ` : ''}
+                                    <a href="seller_dashboard.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                                    </a>
+                                ` : `
+                                    <a href="buyer_dashboard.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">chat</span> My Inquiries
+                                    </a>
+                                `}
+                                
+                                <a href="saved_flats.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">favorite</span> Saved Flats
+                                </a>
+                                
+                                ${!isBuyer ? `
+                                    <a href="bookings.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">calendar_today</span> My Bookings
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="settings.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">settings</span> Settings
+                                    </a>
+                                ` : ''}
+                                
+                                <a href="help.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">help</span> Help & Support
+                                </a>
+                                
+                                <div class="dropdown-divider"></div>
+                                <button onclick="showLogoutModal()" class="dropdown-item text-red-600 w-full text-left">
+                                    <span class="material-symbols-outlined">logout</span> Logout
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('profileToggle').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        document.getElementById('profileDropdown').classList.toggle('active');
+                    });
+
+                    document.addEventListener('click', () => {
+                        document.getElementById('profileDropdown')?.classList.remove('active');
+                    });
+
+                    if (isBuyer) startSessionTimer();
+                }
+            }
+        }
+
+        function startSessionTimer() {
+            const updateTimer = () => {
+                const session = JSON.parse(localStorage.getItem('buyerSession'));
+                const timerEl = document.getElementById('sessionTimer');
+                if (!session || !timerEl) return;
+
+                const diff = session.expiresAt - Date.now();
+                if (diff <= 0) {
+                    localStorage.clear();
+                    window.location.href = 'index.html?session=expired';
+                    return;
+                }
+
+                const h = Math.floor(diff / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                timerEl.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        window.showLogoutModal = () => document.getElementById('logoutModal').classList.add('active');
+        window.closeLogoutModal = () => document.getElementById('logoutModal').classList.remove('active');
+
+        window.confirmLogout = () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('buyerSession');
+            window.location.href = 'index.html';
+        };
+
+        updateNav();
+    </script>
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-[1280px] mx-auto px-lg py-xl">
+        <!-- Header -->
+        <header class="mb-lg">
+            <h1 class="font-display-lg text-display-lg text-on-surface mb-sm">Manage My Flats</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Oversee your property listings, update details,
+                or add new flats to the market.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- List a New Flat Form Section (Sidebar/Secondary Col) -->
+            <section
+                class="lg:col-span-4 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] self-start sticky top-[100px]">
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-md">List a New Flat</h2>
+                <form id="addFlatForm" class="space-y-md">
+                    <!-- Step Indicator -->
+                    <div class="flex items-center justify-between mb-lg px-2">
+                        <div class="flex flex-col items-center gap-1">
+                            <div id="step1-circle"
+                                class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-sm">
+                                1</div>
+                            <span class="text-[10px] font-bold text-secondary uppercase">Basic</span>
+                        </div>
+                        <div class="flex-grow h-[2px] bg-surface-container-high mx-2 -mt-4"></div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div id="step2-circle"
+                                class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-sm">
+                                2</div>
+                            <span class="text-[10px] font-bold text-on-surface-variant uppercase">Photos</span>
+                        </div>
+                        <div class="flex-grow h-[2px] bg-surface-container-high mx-2 -mt-4"></div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div id="step3-circle"
+                                class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-sm">
+                                3</div>
+                            <span class="text-[10px] font-bold text-on-surface-variant uppercase">Vault</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Basic Details -->
+                    <div id="step1-content" class="space-y-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                for="title">Title</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md"
+                                id="title" placeholder="e.g., Luxury 3BHK in South Ext" type="text" required />
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                for="description">Description</label>
+                            <textarea
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md"
+                                id="description" placeholder="Describe the property..." rows="3" required></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-sm">
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs" for="price">Price
+                                    (₹)</label>
+                                <input
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md"
+                                    id="price" placeholder="Amount" type="number" required />
+                            </div>
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs" for="area">Area
+                                    (Sq.ft)</label>
+                                <input
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md"
+                                    id="area" placeholder="e.g., 1200" type="number" required />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-sm">
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                    for="bedrooms">Bedrooms</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md text-on-surface-variant"
+                                    id="bedrooms">
+                                    <option value="1">1 BHK</option>
+                                    <option value="2">2 BHK</option>
+                                    <option value="3">3 BHK</option>
+                                    <option value="4">4+ BHK</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                    for="bathrooms">Bathrooms</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md text-on-surface-variant"
+                                    id="bathrooms">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-sm">
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                    for="kitchen">Kitchen</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md text-on-surface-variant"
+                                    id="kitchen">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                    for="hall">Hall</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md text-on-surface-variant"
+                                    id="hall">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs"
+                                for="location">Location</label>
+                            <select
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary/20 transition-all font-body-md text-body-md text-on-surface-variant"
+                                id="location" required>
+                                <option value="" disabled selected>Select City</option>
+                                <option value="Ranchi">Ranchi</option>
+                                <option value="Hazaribagh">Hazaribagh</option>
+                                <option value="Dhanbad">Dhanbad</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Bhubaneswar">Bhubaneswar</option>
+                                <option value="Patna">Patna</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="goToStep(2)"
+                            class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all">
+                            Next: Upload Photos <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Property Photos -->
+                    <div id="step2-content" class="hidden space-y-md">
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs" for="photos">Property
+                                Photos</label>
+                            <div class="flex flex-col gap-sm">
+                                <input type="file" id="photoInput" multiple accept="image/*" class="hidden"
+                                    onchange="handlePhotoSelection(event)">
+                                <button type="button" onclick="document.getElementById('photoInput').click()"
+                                    class="w-full py-xl border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center gap-xs hover:border-secondary hover:bg-secondary/5 transition-all group">
+                                    <span
+                                        class="material-symbols-outlined text-[32px] text-outline group-hover:text-secondary">add_a_photo</span>
+                                    <span
+                                        class="text-label-sm text-on-surface-variant group-hover:text-secondary font-bold">Select
+                                        Property Photos</span>
+                                    <span class="text-[10px] text-outline italic">Maximum 8 photos recommended</span>
+                                </button>
+                                <div id="photoPreviewContainer" class="grid grid-cols-4 gap-xs mt-xs">
+                                    <!-- Previews will appear here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-sm">
+                            <button type="button" onclick="goToStep(1)"
+                                class="flex-grow bg-surface-container-high text-on-surface py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-all">
+                                <span class="material-symbols-outlined">arrow_back</span> Back
+                            </button>
+                            <button type="button" onclick="goToStep(3)"
+                                class="flex-grow bg-primary text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all">
+                                Next: Documents <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Document Vault -->
+                    <div id="step3-content" class="hidden space-y-md">
+                        <div class="p-md bg-secondary/5 border border-secondary/10 rounded-xl mb-md">
+                            <h3 class="text-sm font-bold text-secondary flex items-center gap-2 mb-xs">
+                                <span class="material-symbols-outlined text-[18px]">verified_user</span> Document Vault
+                            </h3>
+                            <p class="text-[11px] text-on-surface-variant italic">Documents are private and used only
+                                for verification by the Admin. Once verified, a "Verified" badge will appear on your
+                                listing.</p>
+                        </div>
+
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs">Govt Approved
+                                Plan</label>
+                            <div class="relative">
+                                <input type="file" id="approvedPlanInput" accept="image/*,.pdf" class="hidden"
+                                    onchange="handleDocUpload(event, 'approvedPlan')">
+                                <button type="button" onclick="document.getElementById('approvedPlanInput').click()"
+                                    class="w-full flex items-center gap-sm p-sm border border-outline-variant rounded-lg hover:border-secondary transition-all">
+                                    <span class="material-symbols-outlined text-secondary">description</span>
+                                    <span id="approvedPlanStatus" class="text-sm text-on-surface-variant">Upload Plan
+                                        (JPG/PDF)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-sm">
+                            <label class="block font-label-md text-label-md text-on-surface">RERA Certification</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm focus:outline-none focus:border-primary transition-all font-body-md text-body-md"
+                                id="reraNumber" placeholder="Enter RERA Registration Number" type="text" />
+                            <div class="relative">
+                                <input type="file" id="reraCertInput" accept="image/*,.pdf" class="hidden"
+                                    onchange="handleDocUpload(event, 'reraCertificate')">
+                                <button type="button" onclick="document.getElementById('reraCertInput').click()"
+                                    class="w-full flex items-center gap-sm p-sm border border-outline-variant rounded-lg hover:border-secondary transition-all">
+                                    <span class="material-symbols-outlined text-secondary">workspace_premium</span>
+                                    <span id="reraCertificateStatus" class="text-sm text-on-surface-variant">Upload
+                                        Certificate (Optional)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface mb-xs">Digital Brochure
+                                (Buyer View)</label>
+                            <div class="relative">
+                                <input type="file" id="brochureInput" accept=".pdf" class="hidden"
+                                    onchange="handleDocUpload(event, 'brochure')">
+                                <button type="button" onclick="document.getElementById('brochureInput').click()"
+                                    class="w-full flex items-center gap-sm p-sm border border-outline-variant rounded-lg hover:border-secondary transition-all">
+                                    <span class="material-symbols-outlined text-secondary">picture_as_pdf</span>
+                                    <span id="brochureStatus" class="text-sm text-on-surface-variant">Upload Brochure
+                                        (PDF only)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-sm pt-sm">
+                            <button type="button" onclick="goToStep(2)"
+                                class="bg-surface-container-high text-on-surface py-3 px-md rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-all">
+                                <span class="material-symbols-outlined">arrow_back</span>
+                            </button>
+                            <button id="submitBtn"
+                                class="flex-grow bg-secondary text-on-secondary font-bold py-3 rounded-lg hover:bg-on-secondary-fixed-variant transition-all shadow-lg flex items-center justify-center gap-2"
+                                type="submit">
+                                <span class="material-symbols-outlined">publish</span> Publish Listing
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <section class="lg:col-span-8 space-y-xl">
+                <!-- Active Listings Section -->
+                <div>
+                    <div class="flex justify-between items-center mb-md">
+                        <div class="flex items-center gap-md">
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface">My Active Listings</h2>
+                        </div>
+                        <span
+                            class="bg-surface-container-high px-sm py-xs rounded-full font-label-sm text-label-sm text-on-surface-variant"
+                            id="listingsCount">0 Properties</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter" id="listingsContainer">
+                        <!-- Active listings will be loaded here dynamically -->
+                        <p class="text-on-surface-variant font-body-md text-body-md">Loading your listings...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-3xl">logout</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-slate-900">Logging Out?</h3>
+            <p class="text-slate-500 mb-8">Are you sure you want to log out of your account?</p>
+            <div class="flex gap-4">
+                <button onclick="closeLogoutModal()"
+                    class="flex-grow py-3 border border-slate-200 rounded-xl font-bold hover:bg-slate-50 transition-colors">Cancel</button>
+                <button onclick="confirmLogout()"
+                    class="flex-grow py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors">Logout</button>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">mail</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-12 mt-12 border-t border-white/5 text-center text-white/40 text-xs">
+            © 2024 Rajdhani Flat. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Authentication & Authorization check
+        let currentUser = null;
+        let allMyFlats = [];
+        let editingFlatId = null;
+        let currentPhotos = [];
+        let currentDocs = {
+            approvedPlan: null,
+            reraCertificate: null,
+            brochure: null
+        };
+        let authToken = localStorage.getItem('token');
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+            && window.location.port !== '3000'
+            ? 'http://localhost:3000'
+            : '';
+
+        try {
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                currentUser = JSON.parse(userStr);
+            }
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+        }
+
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNav();
+            fetchListings();
+        });
+
+
+        if (!currentUser || (currentUser.role !== 'seller' && currentUser.role !== 'admin') || !authToken) {
+            alert('Access Denied. You must be logged in as a seller or admin.');
+            window.location.href = 'signin.html';
+        } else {
+            updateNav();
+        }
+
+        window.openLogoutModal = () => document.getElementById('logoutModal').style.display = 'flex';
+        window.closeLogoutModal = () => document.getElementById('logoutModal').style.display = 'none';
+        window.confirmLogout = () => {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            localStorage.removeItem('buyerSession');
+            window.location.href = 'index.html';
+        };
+        const getToken = async () => localStorage.getItem('token');
+
+
+        // Load Seller's flats
+        window.loadFlats = async function () {
+            const listingsContainer = document.getElementById('listingsContainer');
+            const listingsCount = document.getElementById('listingsCount');
+            const token = localStorage.getItem('token');
+
+            console.log("loadFlats started. API_BASE:", API_BASE);
+
+            try {
+                listingsContainer.innerHTML = '<p class="text-on-surface-variant text-center py-xl animate-pulse">Connecting to server...</p>';
+
+                const response = await fetch(`${API_BASE}/api/seller/my-flats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const myFlats = await response.json();
+                    console.log('Fetched my flats:', myFlats);
+
+                    listingsCount.textContent = `${myFlats.length} Properties`;
+                    listingsContainer.innerHTML = '';
+
+                    if (myFlats.length === 0) {
+                        listingsContainer.innerHTML = `
+                        <div class="col-span-full text-center py-xl px-lg border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low">
+                            <span class="material-symbols-outlined text-outline text-5xl mb-sm">home_work</span>
+                            <p class="text-on-surface font-headline-md mb-xs">No Listings Found</p>
+                            <p class="text-on-surface-variant mb-md">You haven't uploaded any properties yet. Start by filling the form on the left.</p>
+                        </div>
+                    `;
+                        return;
+                    }
+
+                    allMyFlats = myFlats;
+                    myFlats.forEach(flat => {
+                        const flatId = flat.id || flat._id;
+                        const card = `
+                    <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-all overflow-hidden flex flex-col group border border-surface-variant">
+                        <div class="h-48 overflow-hidden bg-surface-container-high relative">
+                            <img src="${flat.photos && flat.photos[0] ? flat.photos[0] : 'https://via.placeholder.com/400x300?text=No+Image'}" 
+                                 alt="${flat.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${flat.photos && flat.photos.length > 1 ? `
+                                <div class="absolute bottom-sm right-sm bg-black/60 text-white px-xs py-[2px] rounded text-[10px] font-bold">
+                                    +${flat.photos.length - 1}
+                                </div>
+                            ` : ''}
+                            <div class="absolute top-sm left-sm">
+                                <span class="px-sm py-xs rounded-full text-[10px] font-bold shadow-sm border ${flat.status === 'Verified' ? 'bg-green-100 text-green-700 border-green-200' :
+                                flat.status === 'Rejected' ? 'bg-red-100 text-red-700 border-red-200' :
+                                    'bg-yellow-100 text-yellow-700 border-yellow-200'
+                            }">
+                                    ${flat.status || 'Pending'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-md flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-sm">
+                                <h3 class="font-headline-md text-headline-md text-primary truncate pr-md">${flat.title}</h3>
+                                <div class="bg-secondary text-on-secondary px-sm py-xs rounded font-label-sm text-label-sm whitespace-nowrap">
+                                    ₹ ${Number(flat.price).toLocaleString('en-IN')}
+                                </div>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-sm flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[18px]">location_on</span> ${flat.location}
+                            </p>
+                            <div class="flex flex-wrap gap-x-md gap-y-xs mb-md mt-auto border-t border-outline-variant pt-sm">
+                                <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">square_foot</span> ${flat.area || '0'} sqft
+                                </div>
+                                <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">bed</span> ${flat.bedrooms} BHK
+                                </div>
+                                <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">bathtub</span> ${flat.bathrooms || 1}
+                                </div>
+                                <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">cooking</span> ${flat.kitchen || 1}
+                                </div>
+                                <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]">chair</span> ${flat.hall || 1}
+                                </div>
+                            </div>
+                            <div class="flex gap-sm mt-sm">
+                                <button onclick="editFlat('${flatId}')" class="flex-1 border-2 border-primary text-primary font-label-md text-label-md py-xs rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-xs">
+                                    <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                                </button>
+                                <button onclick="deleteFlat('${flatId}')" class="flex-1 border-2 border-error text-error font-label-md text-label-md py-xs rounded-lg hover:bg-error/5 transition-colors flex items-center justify-center gap-xs">
+                                    <span class="material-symbols-outlined text-[18px]">delete</span> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                        listingsContainer.insertAdjacentHTML('beforeend', card);
+                    });
+                } else {
+                    const errorData = await response.json().catch(() => ({}));
+                    console.error('Failed to load flats:', response.status, errorData);
+                    listingsContainer.innerHTML = `<p class="text-error text-center py-xl">Error ${response.status}: ${errorData.error || 'Failed to load listings'}</p>`;
+                }
+            } catch (error) {
+                console.error('Error fetching flats:', error);
+                listingsContainer.innerHTML = '<p class="text-error">Failed to load listings. Ensure backend is running.</p>';
+            }
+        }
+
+        // Photo Selection & Compression
+        window.handlePhotoSelection = async function (e) {
+            const files = Array.from(e.target.files);
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+
+            for (const file of files) {
+                try {
+                    const compressed = await compressImage(file);
+                    currentPhotos.push(compressed);
+                } catch (err) {
+                    console.error('Photo compression failed:', err);
+                }
+            }
+
+            submitBtn.disabled = false;
+            renderPhotoPreviews();
+            e.target.value = ''; // reset
+        }
+
+        async function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        const max_size = 800; // max width/height
+
+                        if (width > height) {
+                            if (width > max_size) {
+                                height *= max_size / width;
+                                width = max_size;
+                            }
+                        } else {
+                            if (height > max_size) {
+                                width *= max_size / height;
+                                height = max_size;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.6)); // compressed base64
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPhotoPreviews() {
+            const container = document.getElementById('photoPreviewContainer');
+            container.innerHTML = currentPhotos.map((p, index) => `
+            <div class="relative aspect-square group">
+                <img src="${p}" class="w-full h-full object-cover rounded-lg border border-outline-variant shadow-sm">
+                <button type="button" onclick="removePhoto(${index})" class="absolute -top-1 -right-1 bg-error text-on-error rounded-full w-5 h-5 flex items-center justify-center shadow-md scale-0 group-hover:scale-100 transition-transform">
+                    <span class="material-symbols-outlined text-[14px]">close</span>
+                </button>
+            </div>
+        `).join('');
+        }
+
+        window.removePhoto = function (index) {
+            currentPhotos.splice(index, 1);
+            renderPhotoPreviews();
+        }
+
+        // Multi-step form logic
+        window.goToStep = function (step) {
+            const steps = [1, 2, 3];
+            steps.forEach(s => {
+                const content = document.getElementById(`step${s}-content`);
+                const circle = document.getElementById(`step${s}-circle`);
+                const label = circle.nextElementSibling;
+
+                if (s === step) {
+                    content.classList.remove('hidden');
+                    circle.classList.replace('bg-surface-container-high', 'bg-secondary');
+                    circle.classList.replace('text-on-surface-variant', 'text-on-secondary');
+                    label.classList.replace('text-on-surface-variant', 'text-secondary');
+                } else {
+                    content.classList.add('hidden');
+                    if (s < step) {
+                        // Completed steps
+                        circle.classList.replace('bg-surface-container-high', 'bg-primary');
+                        circle.classList.replace('text-on-surface-variant', 'text-on-primary');
+                        label.classList.replace('text-on-surface-variant', 'text-primary');
+                    } else {
+                        // Future steps
+                        circle.className = 'w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-sm';
+                        label.className = 'text-[10px] font-bold text-on-surface-variant uppercase';
+                    }
+                }
+            });
+        }
+
+        window.handleDocUpload = async function (e, type) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById(`${type}Status`);
+            statusEl.textContent = "Processing...";
+            statusEl.classList.add('animate-pulse');
+
+            try {
+                if (file.type === 'application/pdf') {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        currentDocs[type] = event.target.result;
+                        statusEl.textContent = `✓ ${file.name.substring(0, 20)}...`;
+                        statusEl.classList.remove('animate-pulse', 'text-on-surface-variant');
+                        statusEl.classList.add('text-secondary', 'font-bold');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // For images, use the same compression
+                    const compressed = await compressImage(file);
+                    currentDocs[type] = compressed;
+                    statusEl.textContent = `✓ ${file.name.substring(0, 20)}...`;
+                    statusEl.classList.remove('animate-pulse', 'text-on-surface-variant');
+                    statusEl.classList.add('text-secondary', 'font-bold');
+                }
+            } catch (err) {
+                console.error(`Upload failed for ${type}:`, err);
+                statusEl.textContent = "Error uploading. Try again.";
+                statusEl.classList.remove('animate-pulse');
+            }
+        }
+
+
+
+        document.getElementById('addFlatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const price = document.getElementById('price').value;
+            const bedrooms = document.getElementById('bedrooms').value;
+            const bathrooms = document.getElementById('bathrooms').value;
+            const kitchen = document.getElementById('kitchen').value;
+            const hall = document.getElementById('hall').value;
+            const area = document.getElementById('area').value;
+            const location = document.getElementById('location').value.trim();
+            const reraNumber = document.getElementById('reraNumber').value.trim();
+
+            if (!title || !description || !price || !location) {
+                alert('Please fill all required fields.');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="flex items-center gap-sm justify-center"><span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Processing...</span>';
+
+            try {
+                const payload = {
+                    title,
+                    description,
+                    price: Number(price),
+                    location,
+                    bedrooms: parseInt(bedrooms) || 1,
+                    bathrooms: parseInt(bathrooms) || 1,
+                    kitchen: parseInt(kitchen) || 1,
+                    hall: parseInt(hall) || 1,
+                    area: parseInt(area) || 0,
+                    seller_id: currentUser.uid,
+                    photos: currentPhotos,
+                    approvedPlan: currentDocs.approvedPlan,
+                    reraNumber: reraNumber,
+                    reraCertificate: currentDocs.reraCertificate,
+                    brochure: currentDocs.brochure
+                };
+
+                const apiUrl = editingFlatId ? `${API_BASE}/api/flat/${editingFlatId}` : `${API_BASE}/api/flat`;
+                const method = editingFlatId ? 'PUT' : 'POST';
+                const token = await getToken();
+
+                const response = await fetch(apiUrl, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(editingFlatId ? 'Flat updated successfully!' : 'Flat listed successfully!');
+                    // Reset everything
+                    currentDocs = { approvedPlan: null, reraCertificate: null, brochure: null };
+                    currentPhotos = [];
+                    document.getElementById('addFlatForm').reset();
+                    document.getElementById('photoPreviewContainer').innerHTML = '';
+                    ['approvedPlan', 'reraCertificate', 'brochure'].forEach(t => {
+                        const el = document.getElementById(`${t}Status`);
+                        if (el) el.textContent = t === 'brochure' ? 'Upload Brochure (PDF only)' : (t === 'reraCertificate' ? 'Upload Certificate (Optional)' : 'Upload Plan (JPG/PDF)');
+                        if (el) el.className = 'text-sm text-on-surface-variant';
+                    });
+
+                    editingFlatId = null;
+                    goToStep(1);
+                    window.loadFlats();
+                } else {
+                    alert(`Error: ${result.error || 'Failed to save property'}`);
+                }
+            } catch (error) {
+                console.error('Submit Error:', error);
+                alert(`An error occurred: ${error.message}`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        window.editFlat = function (flatId) {
+            const flat = allMyFlats.find(f => (f.id || f._id) === flatId);
+            if (!flat) return;
+
+            document.getElementById('title').value = flat.title;
+            document.getElementById('description').value = flat.description;
+            document.getElementById('price').value = flat.price;
+            document.getElementById('location').value = flat.location;
+            document.getElementById('bedrooms').value = flat.bedrooms;
+            document.getElementById('bathrooms').value = flat.bathrooms || 1;
+            document.getElementById('kitchen').value = flat.kitchen || 1;
+            document.getElementById('hall').value = flat.hall || 1;
+            document.getElementById('area').value = flat.area || 1200;
+            document.getElementById('reraNumber').value = flat.reraNumber || '';
+
+            currentPhotos = flat.photos || [];
+            renderPhotoPreviews();
+
+            currentDocs = {
+                approvedPlan: flat.approvedPlan || null,
+                reraCertificate: flat.reraCertificate || null,
+                brochure: flat.brochure || null
+            };
+
+            // Update status displays
+            if (flat.approvedPlan) {
+                document.getElementById('approvedPlanStatus').textContent = "✓ Plan Uploaded";
+                document.getElementById('approvedPlanStatus').className = "text-sm text-secondary font-bold";
+            }
+            if (flat.reraCertificate) {
+                document.getElementById('reraCertificateStatus').textContent = "✓ Certificate Uploaded";
+                document.getElementById('reraCertificateStatus').className = "text-sm text-secondary font-bold";
+            }
+            if (flat.brochure) {
+                document.getElementById('brochureStatus').textContent = "✓ Brochure Uploaded";
+                document.getElementById('brochureStatus').className = "text-sm text-secondary font-bold";
+            }
+
+            editingFlatId = flatId;
+
+            document.getElementById('submitBtn').innerHTML = '<span class="material-symbols-outlined">save</span> Update Listing';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.querySelector('#addFlatForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.cancelEdit = function () {
+            editingFlatId = null;
+            currentPhotos = [];
+            document.getElementById('photoPreviewContainer').innerHTML = '';
+            document.getElementById('addFlatForm').reset();
+            document.getElementById('submitBtn').textContent = 'Submit Listing';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        window.deleteFlat = async function (flatId) {
+            if (!confirm('Are you sure you want to delete this listing permanently?')) return;
+            const token = await getToken();
+            const response = await fetch(`${API_BASE}/api/flat/${flatId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (response.ok) {
+                window.loadFlats();
+            }
+        }
+
+        if (currentUser && (currentUser.role === 'seller' || currentUser.role === 'admin')) {
+            window.loadFlats();
+        }
+    </script>
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal-overlay">
+        <div class="modal-content p-8 max-w-[400px] mx-auto">
+            <div class="text-center">
+                <div
+                    class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-4xl">logout</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Confirm Logout</h3>
+                <p class="text-slate-500 mb-8">Are you sure you want to log out of Rajdhani Flat?</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="closeLogoutModal()"
+                        class="px-6 py-3 rounded-xl border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
+                    <button onclick="confirmLogout()"
+                        class="px-6 py-3 rounded-xl bg-red-600 font-bold text-white hover:bg-red-700 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

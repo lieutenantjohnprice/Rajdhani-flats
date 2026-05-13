@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rajdhani Flat - Flat Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        input, button, select, textarea {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .profile-dropdown.active { display: flex; animation: slideDown 0.2s ease-out; }
+        .dropdown-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+        .dropdown-item:hover { background: #f8fafc; color: #041627; }
+        .dropdown-item .material-symbols-outlined { font-size: 20px; color: #94a3b8; }
+        .dropdown-item:hover .material-symbols-outlined { color: #006a65; }
+        .dropdown-divider { height: 1px; background: #f1f5f9; margin: 4px 0; }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+    <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+        <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary">house</span>
+                Rajdhani Flat
+            </a>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="search_results.html">Browse Flats</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="cities.html">Cities</a>
+        </div>
+        <div id="nav-actions" class="flex items-center gap-4">
+            <a id="nav-signin" class="text-primary font-bold hover:text-secondary transition-colors" href="signin.html">Sign In</a>
+        </div>
+    </div>
+</nav>
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-lg py-lg space-y-xl" id="main-content">
+    <!-- Loading State -->
+    <div id="loading-state" class="flex flex-col items-center justify-center py-xl">
+        <div class="w-12 h-12 border-4 border-secondary border-t-transparent rounded-full animate-spin"></div>
+        <p class="mt-md text-on-surface-variant font-label-md">Fetching property details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error-state" class="hidden flex flex-col items-center justify-center py-xl text-center">
+        <span class="material-symbols-outlined text-error text-[64px] mb-md">error_outline</span>
+        <h2 class="text-headline-lg font-headline-lg text-on-surface mb-sm">Property Not Found</h2>
+        <p class="text-on-surface-variant mb-lg">We couldn't find the property you're looking for or there was a server error.</p>
+        <a href="index.html" class="bg-primary text-on-primary px-lg py-md rounded-lg font-label-md">Back to Home</a>
+    </div>
+
+    <!-- Dynamic Content -->
+    <div id="dynamic-content" class="hidden space-y-xl">
+        <!-- Photo Gallery Section -->
+        <section class="grid grid-cols-12 gap-md h-[300px] md:h-[500px]">
+            <div class="col-span-12 md:col-span-8 bg-surface-container-high rounded-2xl overflow-hidden relative group">
+                <img id="main-image" src="https://via.placeholder.com/800x600?text=Loading+Image..." alt="Main view" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 opacity-100">
+                <div class="absolute inset-x-0 bottom-0 p-lg bg-gradient-to-t from-black/60 to-transparent pointer-events-none">
+                    <p class="text-white font-label-md opacity-80" id="photo-index">Image 1 of 1</p>
+                </div>
+                <!-- Navigation Arrows -->
+                <button onclick="prevPhoto()" class="absolute left-md top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-sm rounded-full hover:bg-white/40 transition-colors opacity-0 group-hover:opacity-100">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button onclick="nextPhoto()" class="absolute right-md top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-md text-white p-sm rounded-full hover:bg-white/40 transition-colors opacity-0 group-hover:opacity-100">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+            <!-- Side Gallery (Desktop) -->
+            <div class="hidden md:flex col-span-4 flex-col gap-md overflow-y-auto pr-xs custom-scrollbar" id="side-gallery">
+                <!-- Side thumbnails will be added here -->
+            </div>
+        </section>
+
+        <section class="bg-primary/5 p-lg rounded-xl border border-secondary/20">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[48px] text-primary">apartment</span>
+                <div>
+                    <h1 id="price-header" class="text-display-lg font-display-lg text-primary">₹ <span id="price-display-top">0</span></h1>
+                    <p class="text-on-surface-variant font-label-md">Listing ID: <span id="id-display">...</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details & Sidebar Grid -->
+        <section class="grid grid-cols-12 gap-gutter">
+            <!-- Main Content (8 cols) -->
+            <div class="col-span-12 md:col-span-8 space-y-lg">
+                <div class="space-y-sm">
+                    <div class="flex flex-wrap gap-sm mb-sm">
+                        <span class="bg-secondary text-white px-sm py-xs rounded-full font-bold text-[10px] uppercase tracking-widest flex items-center gap-1 shadow-sm">
+                            <span class="material-symbols-outlined text-[14px]">verified</span> Verified Listing
+                        </span>
+                        <span class="bg-primary/10 text-primary px-sm py-xs rounded-full font-bold text-[10px] uppercase tracking-widest flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">straighten</span> <span id="area-display">1200</span> SQFT
+                        </span>
+                        <span id="location-badge" class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full font-bold text-[10px] uppercase tracking-widest">Premium</span>
+                    </div>
+                    <h1 id="title-display" class="font-display-lg text-display-lg text-on-surface line-clamp-2">Property Title</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-outline">location_on</span>
+                        <span id="location-display">Address Details</span>
+                    </p>
+                    <div class="md:hidden text-headline-md font-bold text-primary mt-sm">
+                        ₹ <span id="price-display">0</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-md p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant">
+                    <div class="flex flex-col">
+                        <span class="text-on-surface-variant font-label-md">Bedrooms</span>
+                        <span class="font-headline-md text-on-surface flex items-center gap-xs">
+                            <span class="material-symbols-outlined">bed</span> 
+                            <span id="bed-display">0</span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-on-surface-variant font-label-md">Bathrooms</span>
+                        <span class="font-headline-md text-on-surface flex items-center gap-xs">
+                            <span class="material-symbols-outlined">bathtub</span> 
+                            <span id="bath-display">1+</span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-on-surface-variant font-label-md">Kitchen</span>
+                        <span class="font-headline-md text-on-surface flex items-center gap-xs">
+                            <span class="material-symbols-outlined">countertops</span> 
+                            <span id="kitchen-display">1</span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-on-surface-variant font-label-md">Hall</span>
+                        <span class="font-headline-md text-on-surface flex items-center gap-xs">
+                            <span class="material-symbols-outlined">deck</span> 
+                            <span id="hall-display">1</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-md">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">About this property</h2>
+                    <p id="description-display" class="font-body-md text-body-md text-on-surface-variant leading-relaxed whitespace-pre-line">
+                        Property description goes here...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sidebar (4 cols) -->
+            <aside class="col-span-12 md:col-span-4 space-y-md">
+                <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant sticky top-lg flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-primary/5 flex items-center justify-center mb-sm border-2 border-surface-variant">
+                        <span class="material-symbols-outlined text-[48px] text-primary">person</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-xs" id="seller-name">Rajdhani Partner</h3>
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-md">Verified Seller</p>
+                    
+                    <div class="w-full p-md bg-secondary/5 rounded-lg mb-lg text-left border border-secondary/10">
+                        <p class="text-label-sm text-secondary uppercase font-bold mb-xs">Privacy Protected</p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            Personal contact details are hidden for security. Use the inquiry button below to reach the seller directly.
+                        </p>
+                    </div>
+
+                    <div id="brochureBtnContainer" class="hidden w-full">
+                        <button onclick="toggleBrochure(true)" class="w-full flex items-center justify-center gap-2 bg-secondary/10 text-secondary border border-secondary/20 py-3 rounded-xl font-bold hover:bg-secondary/20 transition-all mb-sm">
+                            <span class="material-symbols-outlined">picture_as_pdf</span> View Digital Brochure
+                        </button>
+                    </div>
+
+                    <button id="inquire-btn" class="w-full bg-secondary text-on-secondary font-display font-bold py-4 px-6 rounded-xl hover:shadow-xl active:scale-95 transition-all duration-300 flex justify-center items-center gap-3">
+                        <span class="material-symbols-outlined">description</span>
+                        Request Property Details
+                    </button>
+                    <button id="save-btn" class="w-full mt-sm border-[1.5px] border-primary text-primary font-headline-md py-sm px-md rounded-lg hover:bg-surface-variant active:scale-95 transition-all duration-200 flex justify-center items-center gap-sm">
+                        <span class="material-symbols-outlined">favorite</span>
+                        Save Property
+                    </button>
+                </div>
+            </aside>
+        </section>
+    </div>
+</main>
+
+<!-- Brochure Viewer Modal -->
+<div id="brochureModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[2000] hidden flex-col">
+    <div class="flex items-center justify-between p-md bg-surface text-on-surface">
+        <h3 class="font-headline-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary">picture_as_pdf</span>
+            Property Brochure
+        </h3>
+        <button onclick="toggleBrochure(false)" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-all">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    <div class="flex-grow relative overflow-hidden bg-slate-100">
+        <iframe id="brochureFrame" class="w-full h-full border-none" src=""></iframe>
+    </div>
+    <div class="p-sm bg-surface-container-low text-center">
+        <p class="text-[10px] text-on-surface-variant italic">Note: If the PDF doesn't load, your browser may be blocking the preview.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            
+            <!-- Brand Block -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <!-- Socials/Copyright -->
+            <div class="flex flex-col items-center md:items-end gap-4">
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </a>
+                </div>
+                <p class="text-white/40 text-xs font-medium">
+                    © 2026 Rajdhani Flat. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const flatId = urlParams.get('id');
+
+        const loadingState = document.getElementById('loading-state');
+        const errorState = document.getElementById('error-state');
+        const dynamicContent = document.getElementById('dynamic-content');
+        
+        let propertyPhotos = [];
+        let currentPhotoIndex = 0;
+
+        window.updateMainPhoto = (index) => {
+            if (propertyPhotos.length === 0) return;
+            currentPhotoIndex = index;
+            const img = document.getElementById('main-image');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = propertyPhotos[index];
+                img.style.opacity = '1';
+                document.getElementById('photo-index').textContent = `Image ${index + 1} of ${propertyPhotos.length}`;
+                if (window.renderThumbnails) renderThumbnails();
+            }, 300);
+        };
+
+        window.nextPhoto = () => {
+            const next = (currentPhotoIndex + 1) % propertyPhotos.length;
+            updateMainPhoto(next);
+        };
+
+        window.prevPhoto = () => {
+            const prev = (currentPhotoIndex - 1 + propertyPhotos.length) % propertyPhotos.length;
+            updateMainPhoto(prev);
+        };
+
+        if (!flatId) {
+            loadingState.classList.add('hidden');
+            errorState.classList.remove('hidden');
+            return;
+        }
+        const API_BASE = window.location.origin === 'null' || window.location.protocol === 'file:' 
+            ? 'http://localhost:3000' 
+            : '';
+
+        try {
+            const response = await fetch(`${API_BASE}/api/flat/${flatId}`);
+            if (!response.ok) throw new Error('API Error');
+            
+            const flat = await response.json();
+            let currentFlat = flat; // Store for brochure viewer
+
+            if (!flat) {
+                loadingState.classList.add('hidden');
+                errorState.classList.remove('hidden');
+                return;
+            }
+            
+            // Re-render thumbnails to highlight current
+            window.renderThumbnails = () => {
+                const sideGallery = document.getElementById('side-gallery');
+                if (!sideGallery) return;
+                sideGallery.innerHTML = propertyPhotos.map((p, idx) => `
+                    <div onclick="updateMainPhoto(${idx})" class="relative aspect-video rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${idx === currentPhotoIndex ? 'border-secondary shadow-md scale-95' : 'border-transparent hover:border-outline-variant'}">
+                        <img src="${p}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+            };
+            renderThumbnails();
+
+            // Update UI
+            document.title = `${flat.title} | Rajdhani Flat`;
+            document.getElementById('title-display').textContent = flat.title;
+            document.getElementById('description-display').textContent = flat.description;
+            document.getElementById('location-display').textContent = flat.location;
+            const price = Number(flat.price).toLocaleString('en-IN');
+            document.getElementById('price-display').textContent = price;
+            document.getElementById('price-display-top').textContent = price;
+            document.getElementById('id-display').textContent = flat.id;
+            document.getElementById('bed-display').textContent = flat.bedrooms;
+            document.getElementById('bath-display').textContent = flat.bathrooms || 1;
+            document.getElementById('kitchen-display').textContent = flat.kitchen || 1;
+            document.getElementById('hall-display').textContent = flat.hall || 1;
+            document.getElementById('area-display').textContent = flat.area || 'N/A';
+
+            // Show brochure button if available
+            if (flat.brochure) {
+                document.getElementById('brochureBtnContainer').classList.remove('hidden');
+            }
+
+            window.toggleBrochure = (show) => {
+                const modal = document.getElementById('brochureModal');
+                const frame = document.getElementById('brochureFrame');
+                if (show && currentFlat && currentFlat.brochure) {
+                    frame.src = currentFlat.brochure;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    frame.src = "";
+                    document.body.style.overflow = '';
+                }
+            };
+            document.getElementById('seller-name').innerHTML = `<a href="seller_profile.html?uid=${flat.seller_id}" class="hover:text-secondary hover:underline transition-all flex items-center gap-1">
+                ${flat.seller_name || 'Rajdhani Partner'}
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+            </a>`;
+            
+            // Handle Photos
+            propertyPhotos = flat.photos || [];
+            if (propertyPhotos.length > 0) {
+                updateMainPhoto(0);
+                const sideGallery = document.getElementById('side-gallery');
+                sideGallery.innerHTML = propertyPhotos.map((p, idx) => `
+                    <div onclick="updateMainPhoto(${idx})" class="relative aspect-video rounded-lg overflow-hidden cursor-pointer border-2 hover:border-secondary transition-all ${idx === 0 ? 'border-secondary shadow-md' : 'border-transparent'}">
+                        <img src="${p}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+            } else {
+                document.getElementById('main-image').src = 'https://via.placeholder.com/800x600?text=No+Images+Available';
+                document.getElementById('photo-index').textContent = 'No images available';
+            }
+            
+
+
+            loadingState.classList.add('hidden');
+            dynamicContent.classList.remove('hidden');
+
+        } catch (error) {
+            console.error('Fetch error:', error);
+            loadingState.classList.add('hidden');
+            errorState.classList.remove('hidden');
+        }
+
+        // Auth Navigation
+        function updateNav() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const buyerSession = JSON.parse(localStorage.getItem('buyerSession'));
+            const header = document.querySelector('header .max-w-\\[1280px\\]');
+            const nav = header.querySelector('nav');
+            const signinBtn = header.querySelector('a[href="signin.html"]');
+
+            if (user || buyerSession) {
+                const isBuyer = !user && buyerSession;
+                const displayName = user ? user.name : 'Guest Buyer';
+                const initials = displayName.charAt(0).toUpperCase();
+
+                // Create auth container with dropdown
+                const navActions = document.createElement('div');
+                navActions.className = 'relative';
+                navActions.id = 'auth-container';
+                navActions.innerHTML = `
+                    <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10" id="profileToggle">
+                        <div class="w-8 h-8 rounded-full ${isBuyer ? 'bg-secondary/10 text-secondary' : 'bg-primary text-white'} flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden">
+                            ${user && user.photo ? `<img src="${user.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                        </div>
+                        <span class="font-bold text-primary text-sm hidden sm:inline">${displayName}</span>
+                        <span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="p-4 border-b border-slate-100">
+                            <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                            ${user ? `<p class="text-xs text-slate-500 truncate text-left">${user.email}</p>` : `<p class="text-xs text-secondary font-medium text-left">Guest Session</p>`}
+                        </div>
+                        
+                        ${!isBuyer ? `
+                            <a href="profile.html" class="dropdown-item">
+                                <span class="material-symbols-outlined">person</span> View Profile
+                            </a>
+                            <a href="seller_dashboard.html" class="dropdown-item">
+                                <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                            </a>
+                        ` : `
+                            <a href="buyer_dashboard.html" class="dropdown-item">
+                                <span class="material-symbols-outlined">chat</span> My Inquiries
+                            </a>
+                        `}
+                        
+                        <a href="saved_flats.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">favorite</span> Saved Flats
+                        </a>
+                        
+                        <a href="help.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">help</span> Help & Support
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        <button onclick="logout()" class="dropdown-item text-red-600 w-full text-left">
+                            <span class="material-symbols-outlined">logout</span> Logout
+                        </button>
+                    </div>
+                `;
+
+                if (signinBtn) signinBtn.replaceWith(navActions);
+                
+                const toggle = document.getElementById('profileToggle');
+                const menu = document.getElementById('profileDropdown');
+                if (toggle && menu) {
+                    toggle.onclick = (e) => {
+                        e.stopPropagation();
+                        menu.classList.toggle('active');
+                    };
+                    document.addEventListener('click', () => menu.classList.remove('active'));
+                }
+
+                // Show only relevant dashboard
+                if (nav) {
+                    const sellLink = nav.querySelector('a[href="seller_dashboard.html"]');
+                    const dashLink = nav.querySelector('a[href="buyer_dashboard.html"]');
+                    
+                    if ((user && user.role === 'buyer') || isBuyer) {
+                        if (sellLink) sellLink.classList.add('hidden');
+                    } else if (user && user.role === 'seller') {
+                        if (dashLink) dashLink.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        window.logout = () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('buyerSession');
+            window.location.reload();
+        };
+
+        updateNav();
+
+        // Wire up buttons
+        document.getElementById('inquire-btn').onclick = () => {
+            window.location.href = `inquiry_form.html?id=${flatId}`;
+        };
+
+        document.getElementById('save-btn').onclick = async () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const token = localStorage.getItem('token');
+            if (!user || !token) {
+                alert('Please sign in to save properties.');
+                window.location.href = 'signin.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/buyer/save_flat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ flat_id: flatId })
+                });
+
+                if (response.ok) {
+                    alert('Property saved successfully!');
+                } else {
+                    const err = await response.json();
+                    alert(`Error: ${err.error || 'Failed to save property'}`);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Failed to save property. Please try again.');
+            }
+        };
+    });
+</script>
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Help & Support - Rajdhani Flat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f7f9fc; font-family: 'Inter', sans-serif; }
+        .help-card { background: white; border-radius: 16px; border: 1px solid #e2e8f0; transition: all 0.2s; }
+        .help-card:hover { border-color: #006a65; box-shadow: 0 4px 12px rgba(0,106,101,0.05); }
+        
+        /* Dropdown Styles */
+        .profile-dropdown { position: absolute; top: calc(100% + 10px); right: 0; width: 240px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease; z-index: 1000; }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #44474c; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; }
+        .dropdown-item:hover { background: #f8fafc; color: #006a65; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: none; justify-content: center; align-items: center; z-index: 2000; backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+            <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">house</span>
+                    Rajdhani Flat
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="search_results.html">Browse Flats</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="cities.html">Cities</a>
+            </div>
+            <div id="auth-container" class="flex items-center gap-4">
+                <a id="nav-signin" class="text-primary font-bold hover:text-secondary transition-colors" href="signin.html">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl mx-auto w-full px-6 py-12">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-bold text-primary mb-4">How can we help you?</h1>
+            <p class="text-slate-500 max-w-2xl mx-auto">Browse through our frequently asked questions or get in touch with our support team for personalized assistance.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="help-card p-6 text-center cursor-pointer">
+                <div class="w-16 h-16 bg-slate-50 text-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">chat</span>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Live Chat</h3>
+                <p class="text-sm text-slate-400">Speak with our support agents in real-time.</p>
+            </div>
+            <div class="help-card p-6 text-center cursor-pointer">
+                <div class="w-16 h-16 bg-slate-50 text-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">mail</span>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Email Support</h3>
+                <p class="text-sm text-slate-400">Send us your queries and we'll reply within 24h.</p>
+            </div>
+            <div class="help-card p-6 text-center cursor-pointer">
+                <div class="w-16 h-16 bg-slate-50 text-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">report</span>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Report Issue</h3>
+                <p class="text-sm text-slate-400">Found a bug? Let us know so we can fix it.</p>
+            </div>
+        </div>
+
+        <!-- FAQs -->
+        <section class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-primary mb-8">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer group">
+                    <summary class="font-bold text-slate-700 flex justify-between items-center list-none">
+                        How do I verify my property listing?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                    </summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">
+                        Once you post a property, our team reviews the details and photos. Verification usually takes 24-48 hours. You will receive an email once it's verified.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer group">
+                    <summary class="font-bold text-slate-700 flex justify-between items-center list-none">
+                        Is it free to list properties?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                    </summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">
+                        Yes, currently Rajdhani Flat allows sellers to list up to 3 properties for free. Premium plans are available for higher limits.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-4 cursor-pointer group">
+                    <summary class="font-bold text-slate-700 flex justify-between items-center list-none">
+                        How do I contact a seller?
+                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                    </summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">
+                        Go to the property details page and click the "Inquire Now" button. You can send a message directly to the seller through the platform.
+                    </p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal-overlay">
+        <div class="modal-content bg-white p-8 rounded-2xl max-w-md w-full mx-auto text-center shadow-xl">
+            <h3 class="text-xl font-bold mb-4">Logging Out?</h3>
+            <p class="text-slate-500 mb-8">Are you sure you want to log out?</p>
+            <div class="flex gap-4">
+                <button onclick="closeLogoutModal()" class="flex-grow py-3 border rounded-xl font-bold">Cancel</button>
+                <button onclick="confirmLogout()" class="flex-grow py-3 bg-red-600 text-white rounded-xl font-bold">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('user'));
+        if (!currentUser) window.location.href = 'signin.html';
+
+        window.showLogoutModal = () => document.getElementById('logoutModal').style.display = 'flex';
+        window.closeLogoutModal = () => document.getElementById('logoutModal').style.display = 'none';
+        window.confirmLogout = () => {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            localStorage.removeItem('buyerSession');
+            window.location.href = 'index.html';
+        };
+
+        const updateNav = () => {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const buyerSession = JSON.parse(localStorage.getItem('buyerSession') || 'null');
+            const navActions = document.getElementById('auth-container');
+
+            if (user || buyerSession) {
+                const isBuyer = !user && buyerSession;
+                const displayName = user ? user.name : 'Guest Buyer';
+                const initials = displayName.charAt(0).toUpperCase();
+
+                if (navActions) {
+                    navActions.innerHTML = `
+                        <div class="relative">
+                            <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" id="profileToggle">
+                                <div class="w-10 h-10 rounded-full ${isBuyer ? 'bg-secondary/10 text-secondary' : 'bg-slate-100 text-primary'} flex items-center justify-center font-bold border-2 ${isBuyer ? 'border-secondary/30' : 'border-secondary'} shadow-sm overflow-hidden">
+                                    ${user && user.photo ? `<img src="${user.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                                </div>
+                                <span class="font-medium text-slate-700 hidden md:block">${displayName}</span>
+                                <span class="material-symbols-outlined text-slate-400">expand_more</span>
+                            </div>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="p-4 border-b border-slate-100">
+                                    <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                                    ${user ? `<p class="text-xs text-slate-500 truncate text-left">${user.email}</p>` : `<p class="text-xs text-secondary font-medium text-left">Guest Session</p>`}
+                                </div>
+                                
+                                ${!isBuyer ? `
+                                    <a href="profile.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">person</span> View Profile
+                                    </a>
+                                    <a href="seller_dashboard.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                                    </a>
+                                ` : `
+                                    <a href="buyer_dashboard.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">chat</span> My Inquiries
+                                    </a>
+                                `}
+                                
+                                <a href="saved_flats.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">favorite</span> Saved Flats
+                                </a>
+                                
+                                <a href="help.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">help</span> Help & Support
+                                </a>
+                                
+                                <div class="dropdown-divider"></div>
+                                <div onclick="showLogoutModal()" class="dropdown-item text-red-600">
+                                    <span class="material-symbols-outlined">logout</span> Logout
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('profileToggle').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        document.getElementById('profileDropdown').classList.toggle('active');
+                    });
+                    
+                    document.addEventListener('click', () => {
+                        document.getElementById('profileDropdown')?.classList.remove('active');
+                    });
+                }
+            }
+        };
+
+        updateNav();
+    </script>
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            
+            <!-- Brand Block -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <!-- Socials/Copyright -->
+            <div class="flex flex-col items-center md:items-end gap-4">
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </a>
+                </div>
+                <p class="text-white/40 text-xs font-medium">
+                    © 2026 Rajdhani Flat. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rajdhani Flat - Inquiry Form Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 260px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .profile-dropdown.active { display: flex; animation: slideDown 0.2s ease-out; }
+        .dropdown-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+        .dropdown-item:hover { background: #f8fafc; color: #041627; }
+        .dropdown-item .material-symbols-outlined { font-size: 20px; color: #94a3b8; }
+        .dropdown-item:hover .material-symbols-outlined { color: #006a65; }
+        .dropdown-divider { height: 1px; background: #f1f5f9; margin: 4px 0; }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col justify-center items-center p-md"><div class="fixed inset-0 z-0 bg-gradient-to-b from-surface to-surface-container-low"></div>
+<!-- Modal Backdrop / Container -->
+<div class="fixed inset-0 backdrop-blur-sm flex items-center justify-center p-md z-50 bg-primary/30 z-10">
+<!-- Modal Card -->
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-[0px_8px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col relative">
+<!-- Close Button (Ghost Style) -->
+<button aria-label="Close modal" class="absolute top-sm right-sm p-sm text-on-surface-variant hover:text-on-surface transition-colors duration-200 rounded-full hover:bg-surface-container-low" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<!-- Modal Header -->
+<div class="px-lg pt-lg pb-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Contact Seller</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Send a direct message to inquire about this property.</p>
+</div>
+<!-- Modal Body (Form) -->
+<form class="px-lg pb-lg flex flex-col gap-md">
+<!-- Input Group: Name -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="fullName">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-[10px] font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary-fixed/50 transition-all duration-200" id="fullName" name="fullName" placeholder="Jane Doe" type="text"/>
+</div>
+<!-- Input Group: Email -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="emailAddress">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-[10px] font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary-fixed/50 transition-all duration-200" id="emailAddress" name="emailAddress" placeholder="jane@example.com" type="email"/>
+</div>
+<!-- Input Group: Phone (Mandatory) -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="phoneNumber">Phone Number <span class="text-error font-bold">*</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-[10px] font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary-fixed/50 transition-all duration-200" id="phoneNumber" name="phoneNumber" placeholder="Enter your mobile number" type="tel" required/>
+</div>
+<!-- Input Group: Message -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="userMessage">Your Message</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-sm py-sm font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-secondary-fixed/50 transition-all duration-200 resize-none" id="userMessage" name="userMessage" placeholder="I am interested in this property and would like to schedule a viewing..." rows="4"></textarea>
+</div>
+<!-- Modal Footer / Actions -->
+<div class="mt-sm flex flex-col sm:flex-row-reverse gap-sm pt-md border-t border-surface-variant">
+<!-- Primary Button -->
+<button class="w-full sm:w-auto bg-secondary text-on-secondary font-label-md text-label-md py-[12px] px-lg rounded-lg font-bold shadow-sm hover:bg-secondary/90 hover:shadow-[0px_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 flex justify-center items-center gap-xs" type="submit">
+<span>Send Message</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+<!-- Secondary Button (Cancel) -->
+<button class="w-full sm:w-auto bg-surface-container-lowest text-primary font-label-md text-label-md py-[12px] px-lg rounded-lg border-[1.5px] border-primary hover:bg-surface-container-low transition-colors duration-200 flex justify-center items-center" type="button">
+                        Cancel
+                    </button>
+</div>
+</form>
+    <div id="successMessage" class="absolute inset-0 bg-surface-container-lowest flex flex-col items-center justify-center p-xl text-center z-10 hidden">
+        <div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-md">
+            <span class="material-symbols-outlined text-on-secondary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Message Sent!</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">The seller will get back to you shortly at the provided email address.</p>
+        <button type="button" onclick="window.history.back()" class="bg-surface-container-lowest text-primary font-label-md text-label-md py-[12px] px-lg rounded-lg border-[1.5px] border-primary hover:bg-surface-container-low transition-colors duration-200">
+            Back to Property
+        </button>
+    </div>
+</div>
+</div>
+<script>
+    let flatId = new URLSearchParams(window.location.search).get('id');
+    let sellerId = null;
+    let currentUser = null;
+
+    // Check Auth
+    const userStr = localStorage.getItem('user');
+    const token = localStorage.getItem('token');
+    if (!userStr || !token) {
+        alert('Please login as a buyer to send an inquiry.');
+        window.location.href = `signin.html?redirect=inquiry_form.html?id=${flatId}`;
+    } else {
+        currentUser = JSON.parse(userStr);
+        document.getElementById('fullName').value = currentUser.name || '';
+        document.getElementById('emailAddress').value = currentUser.email || '';
+        document.getElementById('phoneNumber').value = currentUser.phone || '';
+    }
+
+    // Load flat details to get seller_id
+    async function loadFlatDetails() {
+        if (!flatId) {
+            alert('Property ID not found.');
+            window.location.href = 'index.html';
+            return;
+        }
+        const API_BASE = window.location.origin === 'null' || window.location.protocol === 'file:' 
+        ? 'http://localhost:3000' 
+        : '';
+
+    function updateNav() {
+        const user = JSON.parse(localStorage.getItem('user'));
+        const buyerSession = JSON.parse(localStorage.getItem('buyerSession'));
+        const header = document.querySelector('header .max-w-\\[1280px\\]');
+        const nav = header.querySelector('nav');
+        const signinBtn = header.querySelector('a[href="signin.html"]');
+
+        if (user || buyerSession) {
+            const isBuyer = !user && buyerSession;
+            const displayName = user ? user.name : 'Guest Buyer';
+            const initials = displayName.charAt(0).toUpperCase();
+
+            // Create auth container with dropdown
+            const navActions = document.createElement('div');
+            navActions.className = 'relative';
+            navActions.id = 'auth-container';
+            navActions.innerHTML = `
+                <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10" id="profileToggle">
+                    <div class="w-8 h-8 rounded-full ${isBuyer ? 'bg-secondary/10 text-secondary' : 'bg-primary text-white'} flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden">
+                        ${user && user.photo ? `<img src="${user.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                    </div>
+                    <span class="font-bold text-primary text-sm hidden sm:inline">${displayName}</span>
+                    <span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="p-4 border-b border-slate-100">
+                        <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                        ${user ? `<p class="text-xs text-slate-500 truncate text-left">${user.email}</p>` : `<p class="text-xs text-secondary font-medium text-left">Guest Session</p>`}
+                    </div>
+                    
+                    ${!isBuyer ? `
+                        <a href="profile.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">person</span> View Profile
+                        </a>
+                        <a href="seller_dashboard.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                        </a>
+                    ` : `
+                        <a href="buyer_dashboard.html" class="dropdown-item">
+                            <span class="material-symbols-outlined">chat</span> My Inquiries
+                        </a>
+                    `}
+                    
+                    <a href="saved_flats.html" class="dropdown-item">
+                        <span class="material-symbols-outlined">favorite</span> Saved Flats
+                    </a>
+                    
+                    <a href="help.html" class="dropdown-item">
+                        <span class="material-symbols-outlined">help</span> Help & Support
+                    </a>
+                    
+                    <div class="dropdown-divider"></div>
+                    <button onclick="logout()" class="dropdown-item text-red-600 w-full text-left">
+                        <span class="material-symbols-outlined">logout</span> Logout
+                    </button>
+                </div>
+            `;
+
+            if (signinBtn) signinBtn.replaceWith(navActions);
+            
+            const toggle = document.getElementById('profileToggle');
+            const menu = document.getElementById('profileDropdown');
+            if (toggle && menu) {
+                toggle.onclick = (e) => {
+                    e.stopPropagation();
+                    menu.classList.toggle('active');
+                };
+                document.addEventListener('click', () => menu.classList.remove('active'));
+            }
+
+            // Show only relevant dashboard
+            if (nav) {
+                const sellLink = nav.querySelector('a[href="seller_dashboard.html"]');
+                const dashLink = nav.querySelector('a[href="buyer_dashboard.html"]');
+                
+                if ((user && user.role === 'buyer') || isBuyer) {
+                    if (sellLink) sellLink.classList.add('hidden');
+                } else if (user && user.role === 'seller') {
+                    if (dashLink) dashLink.classList.add('hidden');
+                }
+            }
+        }
+    }
+
+    window.logout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('buyerSession');
+        window.location.reload();
+    };
+
+    updateNav();
+        try {
+            const response = await fetch(`${API_BASE}/api/flat/${flatId}`);
+            if (response.ok) {
+                const flat = await response.json();
+                sellerId = flat.seller_id;
+            } else {
+                throw new Error('Failed to load property details');
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Could not load property details.');
+        }
+    }
+    loadFlatDetails();
+
+    // Form Submission
+    document.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = document.getElementById('userMessage').value;
+        const buyer_name = document.getElementById('fullName').value;
+        const buyer_phone = document.getElementById('phoneNumber').value;
+
+        if (!message || !buyer_name || !buyer_phone) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending...';
+
+        try {
+            const response = await fetch('/api/inquiry', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    flat_id: flatId,
+                    buyer_id: currentUser.uid,
+                    seller_id: sellerId,
+                    message: message,
+                    buyer_name: buyer_name,
+                    buyer_phone: buyer_phone
+                })
+            });
+
+            if (response.ok) {
+                document.getElementById('successMessage').classList.remove('hidden');
+            } else {
+                const err = await response.json();
+                alert(`Error: ${err.error || 'Failed to send inquiry'}`);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Failed to connect to server.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Send Message</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;">send</span>';
+        }
+    });
+
+    // Cancel / Close
+    document.querySelectorAll('button[type="button"]').forEach(btn => {
+        if (btn.textContent.trim() === 'Cancel' || btn.ariaLabel === 'Close modal') {
+            btn.onclick = () => window.history.back();
+        }
+    });
+</script>
+</body></html>

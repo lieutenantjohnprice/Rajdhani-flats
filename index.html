@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rajdhani Flat - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6",
+                        "glass": "rgba(255, 255, 255, 0.4)",
+                        "glass-dark": "rgba(4, 22, 39, 0.1)"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 240px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #44474c; font-size: 14px; font-weight: 500; transition: background 0.2s; cursor: pointer; text-decoration: none; }
+        .dropdown-item:hover { background: rgba(0, 0, 0, 0.03); color: #006a65; }
+        .dropdown-divider { height: 1px; background: rgba(0, 0, 0, 0.05); margin: 4px 0; }
+
+        /* Entry Modal Styles */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(4, 22, 39, 0.85); backdrop-filter: blur(12px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { background: white; border-radius: 32px; max-width: 550px; width: 100%; transform: translateY(20px) scale(0.95); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3); overflow: hidden; }
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+    <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+        <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary">house</span>
+            Rajdhani Flat
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="search_results.html">Browse Flats</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="font-medium text-on-surface hover:text-primary transition-colors" href="cities.html">Cities</a>
+        </div>
+        <div id="nav-actions" class="flex items-center gap-4">
+            <a id="post-ad-btn" class="hidden bg-secondary text-white px-5 py-2 rounded-lg font-bold hover:bg-opacity-90 transition-all shadow-md active:scale-95" href="seller_dashboard.html">
+                Post Ad
+            </a>
+            <a class="text-primary font-bold hover:text-secondary transition-colors" href="signin.html">Sign In</a>
+        </div>
+    </div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative bg-surface py-20 overflow-hidden">
+    <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-3xl"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-5xl md:text-6xl font-display font-bold text-primary mb-6 leading-tight">
+            Find Your Dream Flat in <br> <span class="text-secondary">East India</span>
+        </h1>
+        <p class="text-xl text-on-surface-variant mb-12 max-w-2xl mx-auto">
+            Transparent property market for Ranchi, Patna, Dhanbad, and beyond. No middleman hassle, just direct verified deals.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="bg-white p-2 rounded-2xl shadow-xl border border-primary/5 flex flex-col md:flex-row items-center w-full max-w-4xl mx-auto gap-2">
+            <div class="flex-1 w-full px-4 border-b md:border-b-0 md:border-r border-gray-100">
+                <div class="flex items-center gap-2 py-3">
+                    <span class="material-symbols-outlined text-primary">location_on</span>
+                    <input id="location" list="city-list" class="w-full bg-transparent focus:outline-none font-medium" placeholder="Which city?" type="text"/>
+                </div>
+            </div>
+            <div class="flex-1 w-full px-4 border-b md:border-b-0 md:border-r border-gray-100">
+                <div class="flex items-center gap-2 py-3">
+                    <span class="material-symbols-outlined text-primary">payments</span>
+                    <select id="priceRange" class="w-full bg-transparent focus:outline-none font-medium appearance-none">
+                        <option>Any Price</option>
+                        <option>₹10L - ₹30L</option>
+                        <option>₹30L - ₹50L</option>
+                        <option>₹50L - ₹1Cr</option>
+                        <option>₹1Cr+</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="performSearch()" class="w-full md:w-auto bg-primary text-white font-bold py-4 px-10 rounded-xl hover:bg-opacity-90 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">search</span> Search
+            </button>
+        </div>
+    </div>
+</section>
+<!-- Featured Flats Section -->
+<section class="max-w-[1280px] mx-auto px-lg py-[80px]">
+<div class="flex justify-between items-end mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Featured Flats</h2>
+<a class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-xs" href="#">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div id="flats-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <!-- Flats will be dynamically injected here -->
+</div>
+</section>
+<!-- About Us Section -->
+<section id="about-us" class="bg-surface-container-low py-[80px]">
+<div class="max-w-[1280px] mx-auto px-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-[60px] items-center">
+        <div class="space-y-md">
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-md underline decoration-secondary decoration-4 underline-offset-8">About Rajdhani Flat</h2>
+            <p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                Rajdhani Flat ek dedicated real estate platform hai jo East India ke buyers aur sellers ko ek trusted jagah deta hai.
+            </p>
+            <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-surface-variant">
+                <h3 class="font-headline-md text-headline-md text-secondary mb-sm">Hamara Focus</h3>
+                <ul class="space-y-sm">
+                    <li class="flex items-center gap-sm font-body-md text-body-md">
+                        <span class="material-symbols-outlined text-secondary">verified</span> Genuine listings
+                    </li>
+                    <li class="flex items-center gap-sm font-body-md text-body-md">
+                        <span class="material-symbols-outlined text-secondary">person</span> Direct owner deals
+                    </li>
+                    <li class="flex items-center gap-sm font-body-md text-body-md">
+                        <span class="material-symbols-outlined text-secondary">bolt</span> Fast transactions
+                    </li>
+                    <li class="flex items-center gap-sm font-body-md text-body-md">
+                        <span class="material-symbols-outlined text-secondary">map</span> Local market knowledge
+                    </li>
+                </ul>
+            </div>
+            <p class="font-headline-md text-headline-md text-primary italic pt-sm">
+                “Property dealing ko simple aur transparent banana”
+            </p>
+        </div>
+        <div class="bg-primary/5 rounded-2xl p-xl border border-secondary/20 flex flex-col items-center justify-center text-center">
+            <span class="material-symbols-outlined text-[120px] text-secondary/30 mb-md">apartment</span>
+            <p class="text-headline-md font-headline-md text-primary opacity-60">Verified Listings</p>
+        </div>
+    </div>
+</div>
+</section>
+</main>
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
+                    <span class="material-symbols-outlined text-sm">mail</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-12 mt-12 border-t border-white/5 text-center text-white/40 text-xs">
+            © 2024 Rajdhani Flat. All rights reserved.
+        </div>
+    </footer>
+
+<!-- Entry Selection Modal -->
+<div id="entryModal" class="modal-overlay flex items-center justify-center">
+    <div class="modal-content p-10 text-center bg-surface/90 backdrop-blur-xl border border-white/20">
+        <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+            <span class="material-symbols-outlined text-5xl text-primary">key_visualizer</span>
+        </div>
+        <h2 class="text-4xl font-display font-bold text-primary mb-4">Welcome to Rajdhani Flat</h2>
+        <p class="text-on-surface-variant mb-10 text-lg">Your gateway to transparent property deals in East India.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Buyer Tile -->
+            <button onclick="handleEntrySelection('buyer')" class="relative overflow-hidden group p-8 bg-white/50 rounded-3xl border-2 border-transparent hover:border-primary transition-all duration-500 shadow-lg flex flex-col items-center">
+                <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="w-16 h-16 bg-primary text-white rounded-2xl flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">key</span>
+                </div>
+                <span class="text-2xl font-display font-bold text-primary mb-2">I want a Flat</span>
+                <p class="text-sm text-on-surface-variant">Browse verified listings</p>
+            </button>
+
+            <!-- Seller Tile -->
+            <button onclick="handleEntrySelection('seller')" class="relative overflow-hidden group p-8 bg-white/50 rounded-3xl border-2 border-transparent hover:border-secondary transition-all duration-500 shadow-lg flex flex-col items-center">
+                <div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="w-16 h-16 bg-secondary text-white rounded-2xl flex items-center justify-center mb-4 transform group-hover:-rotate-12 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">house</span>
+                </div>
+                <span class="text-2xl font-display font-bold text-secondary mb-2">I want to List</span>
+                <p class="text-sm text-on-surface-variant">Post your property</p>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Buyer Inquiry Modal -->
+<div id="buyerModal" class="modal-overlay flex items-center justify-center">
+    <div class="modal-content p-8">
+        <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center gap-3">
+                <button onclick="closeModal('buyerModal'); document.getElementById('entryModal').classList.add('active');" class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-slate-600">arrow_back</span>
+                </button>
+                <h3 class="text-2xl font-bold text-primary">Buyer Information</h3>
+            </div>
+            <button onclick="closeModal('buyerModal')" class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-slate-400">close</span>
+            </button>
+        </div>
+        <p class="text-sm text-slate-500 mb-6">Fill in these quick details to start browsing verified properties.</p>
+        
+        <form id="buyerInquiryForm" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name</label>
+                <input type="text" id="buyerName" required class="w-full h-12 px-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none" placeholder="John Doe">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Phone Number</label>
+                <input type="tel" id="buyerPhone" required class="w-full h-12 px-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none" placeholder="+91 00000 00000">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Current Address</label>
+                <input type="text" id="buyerAddress" required class="w-full h-12 px-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none" placeholder="City, State">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Desired Location</label>
+                <input type="text" id="buyerLocation" required class="w-full h-12 px-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none" placeholder="e.g. Salt Lake, Kolkata">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Your Requirements</label>
+                <textarea id="buyerReq" required rows="3" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none" placeholder="e.g. 2 BHK, Near Main Road, Budget 40-50 Lakhs"></textarea>
+            </div>
+            
+            <div id="buyerError" class="hidden p-3 bg-red-50 text-red-600 text-sm font-medium rounded-lg"></div>
+            
+            <button type="submit" id="buyerSubmitBtn" class="w-full h-14 bg-secondary text-white font-bold rounded-xl shadow-lg shadow-secondary/20 hover:-translate-y-0.5 transition-all mt-4">
+                Submit & Start Browsing
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    //    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('user'));
+        const userType = localStorage.getItem('userType');
+        
+        // Setup city pill clicks
+        document.querySelectorAll('.city-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const city = pill.querySelector('span:last-child').textContent;
+                window.location.href = `search_results.html?location=${encodeURIComponent(city)}`;
+            });
+        });
+        updateNav();
+        loadFlats();
+    });
+
+    function logout() {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        localStorage.removeItem('buyerSession');
+        window.location.reload();
+    }
+
+    function performSearch() {
+        const loc = document.getElementById('location').value;
+        const price = document.getElementById('priceRange').value;
+        const beds = document.getElementById('bedrooms').value;
+        const queryParams = new URLSearchParams();
+        if (loc) queryParams.append('location', loc);
+        if (price && price !== 'Any Price') queryParams.append('priceRange', price);
+        if (beds && beds !== 'Any Beds') queryParams.append('bedrooms', beds);
+        
+        window.location.href = `search_results.html?${queryParams.toString()}`;
+    }
+
+    const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:') 
+        && window.location.port !== '3000'
+        ? 'http://localhost:3000' 
+        : '';
+
+    // Fetch flats
+    async function loadFlats() {
+        const container = document.getElementById('flats-container');
+        try {
+            const response = await fetch(`${API_BASE}/api/flats`);
+            if (response.ok) {
+                const flats = await response.json();
+                
+                if (flats.length === 0) {
+                    container.innerHTML = '<p class="text-on-surface-variant">No flats available right now.</p>';
+                    return;
+                }
+
+                container.innerHTML = flats.map(flat => `
+                    <div class="bg-surface-container-lowest rounded shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col group border border-surface-container">
+                        <div class="h-56 overflow-hidden bg-surface-container-high relative">
+                            <img src="${flat.photos && flat.photos[0] ? flat.photos[0] : 'https://via.placeholder.com/400x300?text=No+Image'}" 
+                                 alt="${flat.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Floating Price Tag (DESIGN.md Requirement) -->
+                            <div class="absolute bottom-3 left-3 bg-secondary text-on-secondary font-bold text-sm px-3 py-1.5 rounded shadow-lg">
+                                ₹${flat.price.toLocaleString('en-IN')}
+                            </div>
+
+                            ${flat.photos && flat.photos.length > 1 ? `
+                                <div class="absolute bottom-3 right-3 bg-black/40 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-bold border border-white/10">
+                                    +${flat.photos.length - 1} Photos
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-primary mb-1 truncate">${flat.title}</h3>
+                            <div class="flex items-center text-on-surface-variant mb-4 text-sm">
+                                <span class="material-symbols-outlined text-base mr-1 opacity-70">location_on</span>
+                                ${flat.location}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-on-surface-variant text-[11px] mb-4 border-t border-surface-container pt-3">
+                                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">square_foot</span> ${flat.area || '0'} sq.ft</div>
+                                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bed</span> ${flat.bedrooms} BHK</div>
+                                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bathtub</span> ${flat.bathrooms || 1}</div>
+                                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">cooking</span> ${flat.kitchen || 1}</div>
+                                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chair</span> ${flat.hall || 1}</div>
+                            </div>
+                            <a href="flat_details.html?id=${flat.id}" class="mt-auto w-full bg-primary text-on-primary font-bold py-2.5 rounded hover:bg-primary-container transition-all flex items-center justify-center gap-2 text-sm shadow-sm active:scale-95">
+                                <span class="material-symbols-outlined text-sm">visibility</span> View Property
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+    
+    function updateNav() {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const userType = localStorage.getItem('userType');
+        const buyerSession = JSON.parse(localStorage.getItem('buyerSession') || 'null');
+        const navActions = document.getElementById('nav-actions');
+        const postAdBtn = document.getElementById('post-ad-btn');
+
+        if (userType === 'seller' || (user && user.role === 'seller')) {
+            if (postAdBtn) postAdBtn.classList.remove('hidden');
+        }
+
+        if (user || buyerSession) {
+            const isBuyer = !user && buyerSession;
+            const displayName = user ? user.name : 'Guest Buyer';
+            const initials = displayName.charAt(0).toUpperCase();
+
+            if (navActions) {
+                navActions.innerHTML = `
+                    <div class="relative" id="auth-container">
+                        <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity bg-primary/5 px-3 py-1.5 rounded-full border border-primary/10" id="profileToggle">
+                            <div class="w-8 h-8 rounded-full ${isBuyer ? 'bg-secondary/10 text-secondary' : 'bg-primary text-white'} flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden">
+                                ${user && user.photo ? `<img src="${user.photo}" class="w-full h-full object-cover" alt="${displayName}">` : initials}
+                            </div>
+                            <span class="font-bold text-primary text-sm hidden sm:inline">${displayName}</span>
+                            <span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="p-4 border-b border-slate-100">
+                                <p class="font-bold text-slate-900 text-left">${displayName}</p>
+                                ${user ? `<p class="text-xs text-slate-500 truncate text-left">${user.email}</p>` : `<p class="text-xs text-secondary font-medium text-left">Session: <span id="sessionTimer">48:00:00</span></p>`}
+                            </div>
+                            
+                            ${!isBuyer ? `
+                                <a href="profile.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">person</span> View Profile
+                                </a>
+                                ${user && user.role === 'admin' ? `
+                                    <a href="settings-v2-internal.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">admin_panel_settings</span> Admin Panel
+                                    </a>
+                                    <a href="admin_sellers.html" class="dropdown-item">
+                                        <span class="material-symbols-outlined">group</span> Registered Sellers
+                                    </a>
+                                ` : ''}
+                                <a href="seller_dashboard.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">dashboard</span> Seller Dashboard
+                                </a>
+                            ` : `
+                                <a href="buyer_dashboard.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">chat</span> My Inquiries
+                                </a>
+                            `}
+                            
+                            <a href="saved_flats.html" class="dropdown-item">
+                                <span class="material-symbols-outlined">favorite</span> Saved Flats
+                            </a>
+                            
+                            ${!isBuyer ? `
+                                <a href="bookings.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">calendar_today</span> My Bookings
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="settings.html" class="dropdown-item">
+                                    <span class="material-symbols-outlined">settings</span> Settings
+                                </a>
+                            ` : ''}
+                            
+                            <a href="help.html" class="dropdown-item">
+                                <span class="material-symbols-outlined">help</span> Help & Support
+                            </a>
+                            
+                            <div class="dropdown-divider"></div>
+                            <button onclick="openLogoutModal()" class="dropdown-item logout-item w-full text-left">
+                                <span class="material-symbols-outlined">logout</span> Logout
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const toggle = document.getElementById('profileToggle');
+                const dropdown = document.getElementById('profileDropdown');
+                if (toggle && dropdown) {
+                    toggle.onclick = (e) => {
+                        e.stopPropagation();
+                        dropdown.classList.toggle('active');
+                    };
+                    document.addEventListener('click', () => dropdown.classList.remove('active'));
+                }
+            }
+
+            if (isBuyer) startSessionTimer();
+        }
+    };
+
+
+    window.openLogoutModal = () => document.getElementById('logoutModal').classList.add('active');
+    window.closeLogoutModal = () => document.getElementById('logoutModal').classList.remove('active');
+    window.confirmLogout = () => {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        localStorage.removeItem('buyerSession');
+        window.location.href = 'index.html';
+    };
+
+    // Entry Flow Logic
+    const entryModal = document.getElementById('entryModal');
+    const buyerModal = document.getElementById('buyerModal');
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Init data
+        loadFlats();
+        updateNav();
+
+        const userType = localStorage.getItem('userType');
+        const user = JSON.parse(localStorage.getItem('user'));
+        const buyerSessionRaw = localStorage.getItem('buyerSession');
+        let buyerSession = null;
+        try { buyerSession = JSON.parse(buyerSessionRaw); } catch(e) {}
+        
+        // Session validation
+        const now = Date.now();
+        const isSessionValid = buyerSession && (buyerSession.expiresAt > now || !buyerSession.expiresAt);
+
+        if (!user) {
+            if (!isSessionValid) {
+                // No session and no user -> Show selection modal
+                entryModal.classList.add('active');
+            } else if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
+                // Valid buyer session and on home page -> Redirect to results
+                console.log('Active buyer session found. Redirecting to search...');
+                window.location.href = 'search_results.html'; 
+            }
+        }
+    });
+
+    window.handleEntrySelection = (type) => {
+        if (type === 'buyer') {
+            entryModal.classList.remove('active');
+            buyerModal.classList.add('active');
+        } else {
+            window.location.href = 'signin.html';
+        }
+    };
+
+    document.getElementById('buyerInquiryForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('buyerSubmitBtn');
+        const errorEl = document.getElementById('buyerError');
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Saving...';
+        
+        const data = {
+            name: document.getElementById('buyerName').value,
+            phone: document.getElementById('buyerPhone').value,
+            address: document.getElementById('buyerAddress').value,
+            desiredLocation: document.getElementById('buyerLocation').value,
+            requirements: document.getElementById('buyerReq').value,
+            type: 'buyer',
+            onboardingDate: new Date().toISOString()
+        };
+
+        // Create a buyer session in localStorage
+        const session = {
+            id: 'buyer_' + Math.random().toString(36).substr(2, 9),
+            name: data.name,
+            phone: data.phone,
+            location: data.desiredLocation,
+            onboardingData: data,
+            expiresAt: Date.now() + (48 * 60 * 60 * 1000) // 48 hours
+        };
+
+        localStorage.setItem('buyerSession', JSON.stringify(session));
+        localStorage.setItem('userType', 'buyer');
+        
+        // Show success and redirect
+        submitBtn.innerHTML = 'Success!';
+        setTimeout(() => {
+            window.location.href = 'search_results.html';
+        }, 800);
+    });
+
+    window.closeModal = (id) => {
+        document.getElementById(id).classList.remove('active');
+    };
+
+    // Logout Confirmation Modal
+    const logoutModalHTML = `
+    <div id="logoutModal" class="modal-overlay">
+        <div class="modal-content p-8 max-w-[400px] mx-auto bg-white rounded-3xl">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-4xl">logout</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Confirm Logout</h3>
+                <p class="text-slate-500 mb-8">Are you sure you want to log out of Rajdhani Flat?</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="closeLogoutModal()" class="px-6 py-3 rounded-xl border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
+                    <button onclick="confirmLogout()" class="px-6 py-3 rounded-xl bg-red-600 font-bold text-white hover:bg-red-700 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', logoutModalHTML);
+</script>
+</body></html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Browse Cities | Rajdhani Flat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "secondary": "#006a65",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#76f3ea",
+                        "tertiary": "#350002",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#44474c",
+                        "outline": "#74777d",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body">
+    <!-- TopNavBar -->
+    <nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-primary/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full">
+            <div class="text-2xl font-display font-bold text-primary flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">house</span>
+                    Rajdhani Flat
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="search_results.html">Browse Flats</a>
+                <a class="font-medium text-on-surface hover:text-primary transition-colors" href="services.html">Services</a>
+                <a class="font-medium text-primary border-b-2 border-primary transition-colors" href="cities.html">Cities</a>
+            </div>
+            <div id="nav-actions" class="flex items-center gap-4">
+                <a id="nav-signin" class="text-primary font-bold hover:text-secondary transition-colors" href="signin.html">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <h1 class="text-5xl font-display font-bold text-primary mb-4">Properties by City</h1>
+                <p class="text-xl text-on-surface-variant">Find your dream home in the heart of your favorite city.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- City Card: Ranchi -->
+                <a href="search_results.html?location=Ranchi" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1595123550441-93f750170444?auto=format&fit=crop&q=80&w=800" alt="Ranchi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Ranchi</h3>
+                        <p class="text-white/80">Capital's finest residences</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        120+ Flats
+                    </div>
+                </a>
+
+                <!-- City Card: Hazaribagh -->
+                <a href="search_results.html?location=Hazaribagh" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&q=80&w=800" alt="Hazaribagh" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Hazaribagh</h3>
+                        <p class="text-white/80">City of Thousand Gardens</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        45+ Flats
+                    </div>
+                </a>
+
+                <!-- City Card: Dhanbad -->
+                <a href="search_results.html?location=Dhanbad" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&q=80&w=800" alt="Dhanbad" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Dhanbad</h3>
+                        <p class="text-white/80">Coal Capital of India</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        60+ Flats
+                    </div>
+                </a>
+
+                <!-- City Card: Patna -->
+                <a href="search_results.html?location=Patna" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1598605272254-175acea9f03a?auto=format&fit=crop&q=80&w=800" alt="Patna" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Patna</h3>
+                        <p class="text-white/80">Ancient roots, modern living</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        85+ Flats
+                    </div>
+                </a>
+
+                <!-- City Card: Kolkata -->
+                <a href="search_results.html?location=Kolkata" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1558431382-bb7b38c49051?auto=format&fit=crop&q=80&w=800" alt="Kolkata" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Kolkata</h3>
+                        <p class="text-white/80">City of Joy</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        150+ Flats
+                    </div>
+                </a>
+
+                <!-- City Card: Bhubaneswar -->
+                <a href="search_results.html?location=Bhubaneswar" class="group relative h-80 rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1566438480900-0609be27a4be?auto=format&fit=crop&q=80&w=800" alt="Bhubaneswar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-3xl font-display font-bold text-white mb-2">Bhubaneswar</h3>
+                        <p class="text-white/80">Temple City of India</p>
+                    </div>
+                    <div class="absolute top-6 right-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-bold border border-white/30">
+                        95+ Flats
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-primary text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            
+            <!-- Brand Block -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-secondary">apartment</span>
+                    <span class="text-2xl font-bold tracking-tight">Rajdhani Flat</span>
+                </div>
+                <p class="text-white/60 text-sm max-w-xs">
+                    Building trust and delivering excellence in real estate since 2024.
+                </p>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-8 text-sm font-semibold">
+                <a href="help.html" class="hover:text-secondary transition-colors">Contact Us</a>
+                <a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-secondary transition-colors">Terms of Service</a>
+                <a href="help.html" class="hover:text-secondary transition-colors">Help Center</a>
+            </nav>
+
+            <!-- Socials/Copyright -->
+            <div class="flex flex-col items-center md:items-end gap-4">
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </a>
+                </div>
+                <p class="text-white/40 text-xs font-medium">
+                    © 2026 Rajdhani Flat. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+</body>
+</html>

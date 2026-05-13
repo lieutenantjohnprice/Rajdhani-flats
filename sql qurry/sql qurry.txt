@@ -1,0 +1,47 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  profilePictureUrl: String
+}
+
+type Flat @table {
+  title: String!
+  address: String!
+  city: String!
+  state: String!
+  zipCode: String!
+  price: Int!
+  numberOfBedrooms: Int!
+  numberOfBathrooms: Int!
+  squareFootage: Int!
+  description: String!
+  createdAt: Timestamp!
+  status: String! # e.g., "Available", "Pending", "Sold"
+  amenities: [String]
+  yearBuilt: Int
+  seller: User
+}
+
+type Photo @table {
+  url: String!
+  createdAt: Timestamp!
+  caption: String
+  flat: Flat
+}
+
+type Inquiry @table {
+  message: String!
+  createdAt: Timestamp!
+  isRead: Boolean!
+  sender: User
+  receiver: User
+  flat: Flat
+}
+
+type Watchlist @table(key: ["user", "flat"]) {
+  createdAt: Timestamp!
+  user: User!
+  flat: Flat!
+}
