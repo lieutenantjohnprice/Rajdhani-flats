@@ -3,9 +3,9 @@
 > Last Updated: 2026-05-13
 
 ## Current Status
-- **Current Phase:** Mapping & Initialization
-- **Active Sprint:** N/A
-- **Last Milestone:** Initial Setup
+- **Current Phase:** 1 - Site Architecture & Core Workflows
+- **Active Sprint:** Planning Phase 1
+- **Last Milestone:** Codebase Mapping Complete
 
 ## Last Session Summary
 Codebase mapping complete using `/map`.
@@ -20,8 +20,11 @@ Codebase mapping complete using `/map`.
 - [x] Use `localStorage` for buyer onboarding state.
 
 ## Pending Actions
-- [ ] Finalize `SPEC.md` for upcoming features.
-- [ ] Plan Phase 1 (Refactoring or next feature).
+- [x] Finalize SPEC.md for upcoming features.
+- [ ] Execute Phase 1: Site Architecture & Core Workflows.
+
+## Next Steps
+1. /execute 1
 
 ## Blockers
 *None currently.*
